@@ -155,7 +155,13 @@ window.LIGA_PARCIALES = {
    "golesV": 2,
    "por": "",
    "at": "2026-11-27T02:20:02.623Z"
+  },
+  "F|clausura|6|Inter|Tercer Tiempo": {
+   "golesL": 2,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-28T17:50:11.275Z"
   }
  },
- "actualizado": "2026-11-27T02:20:02.873Z"
+ "actualizado": "2026-11-28T17:50:11.537Z"
 };
