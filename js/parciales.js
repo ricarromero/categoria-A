@@ -167,7 +167,15 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-11-29T14:20:35.000Z"
+  },
+  "C|playoffs|31|Newcauce|Nacional": {
+   "golesL": 0,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-11-29T14:25:45.000Z",
+   "penalesL": 3,
+   "penalesV": 0
   }
  },
- "actualizado": "2026-11-29T14:20:35.000Z"
+ "actualizado": "2026-11-29T14:25:45.000Z"
 };
