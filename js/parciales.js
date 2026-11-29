@@ -217,7 +217,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-11-29T19:31:09.152Z"
+  },
+  "A|playoffs|22|Minaster City|Constructores": {
+   "golesL": 0,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-29T20:36:12.429Z"
   }
  },
- "actualizado": "2026-11-29T19:31:09.375Z"
+ "actualizado": "2026-11-29T20:36:12.700Z"
 };
