@@ -181,7 +181,15 @@ window.LIGA_PARCIALES = {
    "golesV": 0,
    "por": "",
    "at": "2026-11-29T15:47:03.000Z"
+  },
+  "B|playoffs|41|Agrimensura|Geología": {
+   "golesL": 1,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-29T15:58:43.000Z",
+   "penalesL": 4,
+   "penalesV": 5
   }
  },
- "actualizado": "2026-11-29T15:47:03.000Z"
+ "actualizado": "2026-11-29T15:58:43.000Z"
 };
