@@ -211,7 +211,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-11-29T18:55:42.484Z"
+  },
+  "A|playoffs|41|Nottingham|La Máquina": {
+   "golesL": 3,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-29T19:31:09.152Z"
   }
  },
- "actualizado": "2026-11-29T18:55:42.655Z"
+ "actualizado": "2026-11-29T19:31:09.375Z"
 };
