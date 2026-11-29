@@ -161,7 +161,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-11-28T17:50:11.275Z"
+  },
+  "C|playoffs|32|Vial|Flandria FC": {
+   "golesL": 2,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-29T14:20:35.000Z"
   }
  },
- "actualizado": "2026-11-28T17:50:11.537Z"
+ "actualizado": "2026-11-29T14:20:35.000Z"
 };
