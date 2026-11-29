@@ -189,7 +189,15 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T15:58:43.000Z",
    "penalesL": 4,
    "penalesV": 5
+  },
+  "B|playoffs|22|Necaxa|De Zurda": {
+   "golesL": 0,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-11-29T17:13:49.326Z",
+   "penalesL": 3,
+   "penalesV": 0
   }
  },
- "actualizado": "2026-11-29T15:58:43.000Z"
+ "actualizado": "2026-11-29T17:13:49.532Z"
 };
