@@ -205,7 +205,13 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T17:58:38.015Z",
    "penalesL": 8,
    "penalesV": 9
+  },
+  "A|playoffs|21|Otro Equipo|Jägermeister": {
+   "golesL": 2,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-11-29T18:55:42.484Z"
   }
  },
- "actualizado": "2026-11-29T17:58:38.221Z"
+ "actualizado": "2026-11-29T18:55:42.655Z"
 };
