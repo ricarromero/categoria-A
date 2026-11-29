@@ -175,7 +175,13 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T14:25:45.000Z",
    "penalesL": 3,
    "penalesV": 0
+  },
+  "B|playoffs|21|Central|Descarte": {
+   "golesL": 1,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-11-29T15:47:03.000Z"
   }
  },
- "actualizado": "2026-11-29T14:25:45.000Z"
+ "actualizado": "2026-11-29T15:47:03.000Z"
 };
