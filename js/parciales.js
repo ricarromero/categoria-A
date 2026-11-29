@@ -223,7 +223,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-11-29T20:36:12.429Z"
+  },
+  "A|playoffs|42|Celtic|Antorcha": {
+   "golesL": 0,
+   "golesV": 3,
+   "por": "",
+   "at": "2026-11-29T22:08:58.999Z"
   }
  },
- "actualizado": "2026-11-29T20:36:12.700Z"
+ "actualizado": "2026-11-29T22:08:59.214Z"
 };
