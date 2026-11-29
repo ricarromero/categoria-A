@@ -197,7 +197,15 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T17:13:49.326Z",
    "penalesL": 3,
    "penalesV": 0
+  },
+  "B|playoffs|42|Dep. La Verna|Gol en Contra": {
+   "golesL": 2,
+   "golesV": 2,
+   "por": "",
+   "at": "2026-11-29T17:58:38.015Z",
+   "penalesL": 8,
+   "penalesV": 9
   }
  },
- "actualizado": "2026-11-29T17:13:49.532Z"
+ "actualizado": "2026-11-29T17:58:38.221Z"
 };
