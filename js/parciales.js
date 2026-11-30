@@ -213,10 +213,10 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T18:55:42.484Z"
   },
   "A|playoffs|41|Nottingham|La Máquina": {
-   "golesL": 3,
-   "golesV": 1,
+   "golesL": 6,
+   "golesV": 2,
    "por": "",
-   "at": "2026-11-29T19:31:09.152Z"
+   "at": "2026-11-30T20:23:02.000Z"
   },
   "A|playoffs|22|Minaster City|Constructores": {
    "golesL": 0,
@@ -231,5 +231,5 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-29T22:08:58.999Z"
   }
  },
- "actualizado": "2026-11-29T22:08:59.214Z"
+ "actualizado": "2026-11-30T20:23:02.000Z"
 };
