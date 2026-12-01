@@ -229,7 +229,13 @@ window.LIGA_PARCIALES = {
    "golesV": 3,
    "por": "",
    "at": "2026-11-29T22:08:58.999Z"
+  },
+  "F|clausura|6|Deportes|Galana": {
+   "golesL": 1,
+   "golesV": 5,
+   "por": "",
+   "at": "2026-12-01T00:29:07.067Z"
   }
  },
- "actualizado": "2026-11-30T20:23:02.000Z"
+ "actualizado": "2026-12-01T00:29:07.286Z"
 };
