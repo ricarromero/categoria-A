@@ -157,10 +157,10 @@ window.LIGA_PARCIALES = {
    "at": "2026-11-27T02:20:02.623Z"
   },
   "F|clausura|6|Inter|Tercer Tiempo": {
-   "golesL": 2,
-   "golesV": 1,
+   "golesL": 5,
+   "golesV": 2,
    "por": "",
-   "at": "2026-11-28T17:50:11.275Z"
+   "at": "2026-12-01T19:22:03.212Z"
   },
   "C|playoffs|32|Vial|Flandria FC": {
    "golesL": 2,
@@ -237,5 +237,5 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-01T00:29:07.067Z"
   }
  },
- "actualizado": "2026-12-01T02:36:44.923Z"
+ "actualizado": "2026-12-01T19:22:03.443Z"
 };
