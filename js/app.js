@@ -2076,6 +2076,67 @@
   // =========================================================================
   // SECCIÓN F: SANCIONES (BUSCADOR SIN PÉRDIDA DE FOCO)
   // =========================================================================
+
+  // =========================================================================
+  // FOTOS DE LA FECHA: álbumes de los fotógrafos por partido
+  // =========================================================================
+  const FT_ICON = {
+    ig: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
+  };
+  function ftRonda(cod) { return /^S/.test(cod) ? 'Semifinales' : /^C/.test(cod) ? 'Cuartos' : 'Final'; }
+  function ftFecha(p) {
+    if (!p.fecha) return p.dia || '';
+    const d = new Date(p.fecha + 'T12:00:00');
+    return ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][d.getDay()] + ' ' + p.fecha.slice(8, 10) + '/' + p.fecha.slice(5, 7);
+  }
+  function ftAvatar(id, f) { return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(id)}</span>`; }
+  function ftRedes(f) {
+    const a = (href, ic, t) => href ? `<a class="ft-red" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${t}" aria-label="${t}">${FT_ICON[ic]}</a>` : `<span class="ft-red off" title="${t} (a cargar)">${FT_ICON[ic]}</span>`;
+    return a(f.instagram, 'ig', 'Instagram') + a(f.whatsapp ? 'https://wa.me/' + String(f.whatsapp).replace(/\D/g, '') : '', 'wa', 'WhatsApp') + a(f.mail ? 'mailto:' + f.mail : '', 'mail', 'Mail');
+  }
+  function renderFotos() {
+    const cont = $('#view-fotos');
+    if (!cont) return;
+    const F = window.LIGA_FOTOS || { fotografos: {}, albumes: [] };
+    const co = DATA.clausura && DATA.clausura.crucesOficiales;
+    const partidos = co ? co.partidos : [];
+    const albumes = (F.albumes || []).filter(a => a.cat === CAT).map(a => ({ a, p: partidos.find(p => p.codigo === a.codigo) })).filter(x => x.p);
+    const rondas = [...new Set(albumes.map(x => ftRonda(x.p.codigo)))];
+    if (!state.fotosRonda || !rondas.includes(state.fotosRonda)) state.fotosRonda = rondas[0];
+    const lista = albumes.filter(x => ftRonda(x.p.codigo) === state.fotosRonda);
+    const ids = [...new Set(albumes.flatMap(x => x.a.fotografos))];
+    const crest = n => `<img loading="lazy" decoding="async" class="ft-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
+    const card = ({ a, p }) => {
+      const jugado = p.golesL != null;
+      const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
+      const fots = a.fotografos.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-fot">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('');
+      return `<article class="ft-card">
+        <div class="ft-meta"><span class="ft-copa">${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(state.fotosRonda)} · ${escapeHtml(ftFecha(p))}</span></div>
+        <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
+        ${fots}
+        <a class="ft-btn" href="${escapeHtml(a.url || '#')}" ${a.url && a.url !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}>Ver álbum y comprar fotos →</a>
+      </article>`;
+    };
+    cont.innerHTML = `
+      <div class="section-header">
+        <div class="section-title"><h2>Fotos de la fecha</h2><span class="section-badge">Clausura 2026</span></div>
+        ${rondas.length ? `<div class="pill-group" role="tablist" aria-label="Elegir fecha">${rondas.map(r => `<button class="pill-btn ${r === state.fotosRonda ? 'active' : ''}" data-ronda="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}</div>` : ''}
+      </div>
+      ${F.ejemplo ? '<div class="ft-aviso">Vista de prueba: los fotógrafos y los álbumes son de ejemplo.</div>' : ''}
+      <div class="ft-top">
+        <div class="ft-box"><h3>Encontrá tus fotos</h3><p>Los fotógrafos que cubren la Liga suben acá sus álbumes. Buscá tu partido y contactá directo al fotógrafo para comprar las tuyas.</p>
+          <div class="ft-pasos"><span><b>1</b>Buscá tu partido</span><span><b>2</b>Abrí el álbum</span><span><b>3</b>Comprale al fotógrafo</span></div></div>
+        <div class="ft-box ft-dark"><h3>¿Sos fotógrafo?</h3><p>Sumate gratis: mandanos el link de tu álbum y 2 o 3 fotos por partido, y aparecés con tus redes y contacto.</p>
+          <a class="ft-sumate" href="https://ig.me/m/ligauniversitaria.sj" target="_blank" rel="noopener noreferrer">Quiero sumarme →</a></div>
+      </div>
+      ${ids.length ? `<div class="ft-fotografos">${ids.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-chip">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('')}</div>` : ''}
+      ${lista.length ? `<div class="ft-grid">${lista.map(card).join('')}</div>` : '<div class="ini-empty">Todavía no hay álbumes cargados para esta categoría.</div>'}
+      <p class="ft-nota">Las fotos y los álbumes pertenecen a cada fotógrafo, y la venta se coordina directamente con ellos. Si querés que saquemos una foto, escribinos por Instagram.</p>`;
+    $$('[data-ronda]', cont).forEach(b => b.addEventListener('click', () => { state.fotosRonda = b.dataset.ronda; renderFotos(); }));
+  }
+
   function renderSanciones() {
     const container = $('#view-sanciones');
     if (!container) return;
@@ -3451,6 +3512,7 @@
     equipos: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',
     estadisticas: '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
     goleadores: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
+    fotos: '<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/>',
     sanciones: '<rect x="7" y="3" width="10" height="15" rx="1.5" transform="rotate(8 12 10)"/><path d="M5 21h14"/>',
     reglamento: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/>'
   };
@@ -3536,6 +3598,7 @@
     } else switch (viewName) {
       case 'posiciones': renderPosiciones(); break;
       case 'fixture': renderFixture(); break;
+      case 'fotos': renderFotos(); break;
       case 'equipos': renderEquipos(); break;
       case 'estadisticas': renderEstadisticas(); break;
       case 'goleadores': renderGoleadores(); break;
@@ -3607,7 +3670,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const hash = window.location.hash ? window.location.hash.substring(1) : '';
     const initialView = urlParams.get('tab') || urlParams.get('view') || hash || 'posiciones';
-    const validViews = ['posiciones', 'fixture', 'challenger', 'equipos', 'estadisticas', 'goleadores', 'sanciones', 'reglamento'];
+    const validViews = ['posiciones', 'fixture', 'fotos', 'challenger', 'equipos', 'estadisticas', 'goleadores', 'sanciones', 'reglamento'];
     switchTab(validViews.includes(initialView) ? initialView : 'posiciones', { inicial: true });
     window.addEventListener('popstate', () => {
       const v = location.hash ? location.hash.substring(1) : 'posiciones';
