@@ -78,7 +78,7 @@ const LIGA_DATA = {
       "id": "constructores",
       "nombre": "Constructores",
       "slug": "constructores",
-      "escudo": "public/escudos/constructores.png?v=4",
+      "escudo": "public/escudos/constructores.png?v=5",
       "zonaApertura": "A",
       "zonaClausura": "A",
       "color": "#f4a261",
