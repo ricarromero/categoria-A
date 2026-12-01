@@ -2097,7 +2097,7 @@
     return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(ini)}</span>`;
   }
   function ftRedes(f) {
-    const a = (href, ic, t) => href ? `<a class="ft-red" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${t}" aria-label="${t}">${FT_ICON[ic]}</a>` : `<span class="ft-red off" title="${t} (a cargar)">${FT_ICON[ic]}</span>`;
+    const a = (href, ic, t) => href ? `<a class="ft-red" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${t}" aria-label="${t}">${FT_ICON[ic]}</a>` : '';
     return a(f.instagram, 'ig', 'Instagram') + a(f.whatsapp ? 'https://wa.me/' + String(f.whatsapp).replace(/\D/g, '') : '', 'wa', 'WhatsApp') + a(f.mail ? 'mailto:' + f.mail : '', 'mail', 'Mail');
   }
   function renderFotos() {
