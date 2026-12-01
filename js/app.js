@@ -2091,7 +2091,10 @@
     const d = new Date(p.fecha + 'T12:00:00');
     return ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][d.getDay()] + ' ' + p.fecha.slice(8, 10) + '/' + p.fecha.slice(5, 7);
   }
-  function ftAvatar(id, f) { return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(id)}</span>`; }
+  function ftAvatar(id, f) {
+    const ini = String(f.nombre || id).split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || id;
+    return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(ini)}</span>`;
+  }
   function ftRedes(f) {
     const a = (href, ic, t) => href ? `<a class="ft-red" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${t}" aria-label="${t}">${FT_ICON[ic]}</a>` : `<span class="ft-red off" title="${t} (a cargar)">${FT_ICON[ic]}</span>`;
     return a(f.instagram, 'ig', 'Instagram') + a(f.whatsapp ? 'https://wa.me/' + String(f.whatsapp).replace(/\D/g, '') : '', 'wa', 'WhatsApp') + a(f.mail ? 'mailto:' + f.mail : '', 'mail', 'Mail');
