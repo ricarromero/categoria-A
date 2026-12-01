@@ -2131,7 +2131,7 @@
       <div class="ft-top">
         <div class="ft-box"><h3>Encontrá tus fotos</h3><p>Los fotógrafos que cubren la Liga suben acá sus álbumes. Buscá tu partido y contactá directo al fotógrafo para comprar las tuyas.</p>
           <div class="ft-pasos"><span><b>1</b>Buscá tu partido</span><span><b>2</b>Abrí el álbum</span><span><b>3</b>Comprale al fotógrafo</span></div></div>
-        <div class="ft-box ft-dark"><h3>¿Sos fotógrafo?</h3><p>Sumate gratis: mandanos el link de tu álbum y 2 o 3 fotos por partido, y aparecés con tus redes y contacto.</p>
+        <div class="ft-box ft-dark"><h3>¿Sos fotógrafo?</h3><p>Escribinos y sumá tus álbumes a la sección, con tus redes y tu contacto.</p>
           <a class="ft-sumate" href="https://ig.me/m/ligauniversitaria.sj" target="_blank" rel="noopener noreferrer">Quiero sumarme →</a></div>
       </div>
       ${ids.length ? `<div class="ft-fotografos">${ids.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-chip">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('')}</div>` : ''}
