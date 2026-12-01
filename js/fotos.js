@@ -1,9 +1,9 @@
 // Sección Fotos: fotógrafos y álbumes por partido.
-// PRUEBA: los fotógrafos y los links son de ejemplo (ejemplo: true muestra el aviso).
+// PRUEBA: el fotógrafo es real (FYS fotos); los links de los álbumes todavía son de ejemplo.
 window.LIGA_FOTOS = {
   ejemplo: true,
   fotografos: {
-    F1: { nombre: 'Fotógrafo de la Liga', usuario: 'fotografo', color: '#2F6CA8', instagram: 'https://instagram.com/', whatsapp: '', mail: '' }
+    F1: { nombre: 'FYS fotos', usuario: 'fys_ph', color: '#111111', logo: 'public/fotografos/fys.jpg', instagram: 'https://www.instagram.com/fys_ph/', whatsapp: '', mail: '' }
   },
   // Cada álbum apunta a un partido de los playoffs por categoría + código (SF1, SP2, CF3…)
   albumes: [

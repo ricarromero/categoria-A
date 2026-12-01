@@ -2093,6 +2093,7 @@
   }
   function ftAvatar(id, f) {
     const ini = String(f.nombre || id).split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || id;
+    if (f.logo) return `<span class="ft-av ft-av-img"><img src="${escapeHtml(f.logo)}" alt="${escapeHtml(f.nombre || '')}" loading="lazy"></span>`;
     return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(ini)}</span>`;
   }
   function ftRedes(f) {
@@ -2127,7 +2128,7 @@
         <div class="section-title"><h2>Fotos de la fecha</h2><span class="section-badge">Clausura 2026</span></div>
         ${rondas.length ? `<div class="pill-group" role="tablist" aria-label="Elegir fecha">${rondas.map(r => `<button class="pill-btn ${r === state.fotosRonda ? 'active' : ''}" data-ronda="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}</div>` : ''}
       </div>
-      ${F.ejemplo ? '<div class="ft-aviso">Vista de prueba: los fotógrafos y los álbumes son de ejemplo.</div>' : ''}
+      ${F.ejemplo ? '<div class="ft-aviso">Vista de prueba: los links de los álbumes todavía son de ejemplo.</div>' : ''}
       <div class="ft-top">
         <div class="ft-box"><h3>Encontrá tus fotos</h3><p>Los fotógrafos que cubren la Liga suben acá sus álbumes. Buscá tu partido y contactá directo al fotógrafo para comprar las tuyas.</p>
           <div class="ft-pasos"><span><b>1</b>Buscá tu partido</span><span><b>2</b>Abrí el álbum</span><span><b>3</b>Comprale al fotógrafo</span></div></div>

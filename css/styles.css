@@ -4577,3 +4577,5 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .ft-btn{display:block;text-align:center;background:#2F6CA8;color:#fff;font-weight:800;border-radius:10px;padding:10px;text-decoration:none;margin-top:auto}
 .ft-nota{font-size:.8rem;opacity:.65;text-align:center;margin:16px 0 0}
 @media (max-width:760px){.ft-top{grid-template-columns:1fr}}
+
+.ft-av-img{background:#fff;border:1px solid var(--border,#E3E8EE);overflow:hidden}.ft-av-img img{width:100%;height:100%;object-fit:cover}
