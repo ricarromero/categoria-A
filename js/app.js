@@ -2104,10 +2104,13 @@
     const cont = $('#view-fotos');
     if (!cont) return;
     const F = window.LIGA_FOTOS || { fotografos: {}, albumes: [] };
-    const co = DATA.clausura && DATA.clausura.crucesOficiales;
-    const partidos = co ? co.partidos : [];
-    const albumes = (F.albumes || []).filter(a => a.cat === CAT).map(a => ({ a, p: partidos.find(p => p.codigo === a.codigo) })).filter(x => x.p);
-    const rondas = [...new Set(albumes.map(x => ftRonda(x.p.codigo)))];
+    // Todas las categorías juntas: cada álbum busca su partido en los datos de su categoría
+    const datosCat = c => ({ A: window.LIGA_DATA, B: window.LIGA_DATA_B, C: window.LIGA_DATA_C, F: window.LIGA_DATA_F })[c];
+    const partidosDe = c => { const d = datosCat(c); const co = d && d.clausura && d.clausura.crucesOficiales; return co ? co.partidos : []; };
+    const albumes = (F.albumes || []).map(a => ({ a, p: partidosDe(a.cat).find(p => p.codigo === a.codigo) })).filter(x => x.p)
+      .sort((x, y) => String(x.p.fecha || '').localeCompare(String(y.p.fecha || '')) || String(x.p.hora || '').localeCompare(String(y.p.hora || '')) || x.a.cat.localeCompare(y.a.cat));
+    const ultFecha = r => albumes.filter(x => ftRonda(x.p.codigo) === r).map(x => x.p.fecha || '').sort().pop() || '';
+    const rondas = [...new Set(albumes.map(x => ftRonda(x.p.codigo)))].sort((r1, r2) => ultFecha(r2).localeCompare(ultFecha(r1)));
     if (!state.fotosRonda || !rondas.includes(state.fotosRonda)) state.fotosRonda = rondas[0];
     const lista = albumes.filter(x => ftRonda(x.p.codigo) === state.fotosRonda);
     const ids = [...new Set(albumes.flatMap(x => x.a.fotografos))];
@@ -2117,7 +2120,7 @@
       const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
       const fots = a.fotografos.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-fot">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('');
       return `<article class="ft-card">
-        <div class="ft-meta"><span class="ft-copa">${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(state.fotosRonda)} · ${escapeHtml(ftFecha(p))}</span></div>
+        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(state.fotosRonda)} · ${escapeHtml(ftFecha(p))}</span></div>
         <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
         ${fots}
         <a class="ft-btn" href="${escapeHtml(a.url || '#')}" ${a.url && a.url !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}>Ver álbum y comprar fotos →</a>
@@ -2125,7 +2128,7 @@
     };
     cont.innerHTML = `
       <div class="section-header">
-        <div class="section-title"><h2>Fotos de la fecha</h2><span class="section-badge">Clausura 2026</span></div>
+        <div class="section-title"><h2>Fotos de la fecha</h2><span class="section-badge">Todas las categorías · Clausura 2026</span></div>
         ${rondas.length ? `<div class="pill-group" role="tablist" aria-label="Elegir fecha">${rondas.map(r => `<button class="pill-btn ${r === state.fotosRonda ? 'active' : ''}" data-ronda="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}</div>` : ''}
       </div>
       ${F.ejemplo ? '<div class="ft-aviso">Vista de prueba: qué partido cubrió cada fotógrafo y los links de los álbumes todavía son de ejemplo.</div>' : ''}
@@ -2136,7 +2139,7 @@
           <a class="ft-sumate" href="https://ig.me/m/ligauniversitaria.sj" target="_blank" rel="noopener noreferrer">Quiero sumarme →</a></div>
       </div>
       ${ids.length ? `<div class="ft-fotografos">${ids.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-chip">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('')}</div>` : ''}
-      ${lista.length ? `<div class="ft-grid">${lista.map(card).join('')}</div>` : '<div class="ini-empty">Todavía no hay álbumes cargados para esta categoría.</div>'}
+      ${lista.length ? `<div class="ft-grid">${lista.map(card).join('')}</div>` : '<div class="ini-empty">Todavía no hay álbumes cargados.</div>'}
       <p class="ft-nota">Las fotos y los álbumes pertenecen a cada fotógrafo, y la venta se coordina directamente con ellos. Si querés que saquemos una foto, escribinos por Instagram.</p>`;
     $$('[data-ronda]', cont).forEach(b => b.addEventListener('click', () => { state.fotosRonda = b.dataset.ronda; renderFotos(); }));
   }
