@@ -4583,3 +4583,5 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .ft-copa{display:inline-flex;align-items:center;gap:8px}
 .ft-cat{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:900;font-size:.85rem}
 .ft-cat-A{background:#2F6CA8}.ft-cat-B{background:#22814D}.ft-cat-C{background:#D9770B}.ft-cat-F{background:linear-gradient(135deg,#D1238C,#8B2FC9)}
+
+.ft-btn-off{background:#E3E8EE;color:#5B6B7A;cursor:default}
