@@ -2167,7 +2167,7 @@
         <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(state.fotosRonda)} · ${escapeHtml(ftFecha(p))}</span></div>
         <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
         ${fots}
-        <a class="ft-btn" href="${escapeHtml(a.url || '#')}" ${a.url && a.url !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}>Ver álbum y comprar fotos →</a>
+        ${a.url ? `<a class="ft-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Ver álbum y comprar fotos →</a>` : '<span class="ft-btn ft-btn-off">Álbum disponible muy pronto</span>'}
       </article>`;
     };
     cont.innerHTML = `
