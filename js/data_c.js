@@ -782,6 +782,42 @@
           "penalesL": 2,
           "penalesV": 3,
           "oficial": true
+        },
+        {
+          "codigo": "TP",
+          "n": 52,
+          "copa": "Fase Campeonato",
+          "ronda": "3° puesto",
+          "local": "Flandria FC",
+          "visitante": "Nacional",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "16:20",
+          "cancha": "Cancha de Rugby"
+        },
+        {
+          "codigo": "F",
+          "n": 51,
+          "copa": "Fase Campeonato",
+          "ronda": "Final",
+          "local": "Newcauce",
+          "visitante": "Vial",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "17:50",
+          "cancha": "Cancha de Fútbol"
+        },
+        {
+          "codigo": "FP",
+          "n": 61,
+          "copa": "Copa de Plata",
+          "ronda": "Final",
+          "local": "Imputables FC",
+          "visitante": "Defensa e Injusticia",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "15:00",
+          "cancha": "Cancha de Rugby"
         }
       ],
       "informeCuartos": "Cuartos de final"

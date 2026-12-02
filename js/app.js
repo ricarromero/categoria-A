@@ -762,7 +762,7 @@
       const sc = t => ok ? (x.local === t ? x.golesL : x.golesV) : undefined;
       const pe = t => ok && x.penalesL != null ? (x.local === t ? x.penalesL : x.penalesV) : undefined;
       const tm = t => bkTeamHtml(t, { score: sc(t), pen: pe(t), win: g === t, lose: g && g !== t });
-      return `<div class="bk-match"><div class="bk-code"><span>${codigo}</span><span>${ok ? (x.penalesL != null || x.ganador ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : (det(x) || 'A jugar')}</span></div>${tm(x.local)}${tm(x.visitante)}</div>`; };
+      return `<div class="bk-match ${codigo === 'F' ? 'final' : codigo === 'FP' ? 'final plata' : ''}"><div class="bk-code"><span>${BK_LBL[codigo] || codigo}</span><span>${ok ? (x.penalesL != null || x.ganador ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : (det(x) || 'A jugar')}</span></div>${tm(x.local)}${tm(x.visitante)}</div>`; };
     const tag = OFI ? 'Clausura 2026 · Confirmado' : 'Clausura 2026 · Si terminara hoy';
     const pend = (codigo, x, y, extra = '') => `<div class="bk-match ${extra}"><div class="bk-code"><span>${codigo}</span><span>A jugar</span></div>${x}${y}</div>`;
     const [q1, q2] = cfg.cuartos; const [s1, s2] = cfg.plata;
@@ -782,8 +782,9 @@
               ${pOf('SF2') ? cruce('SF2') : pend('SF2', bkTeamHtml(at(2), { seed: '2°' }), gOr('CF1', 'Ganador CF1'))}
             </div></div>
             <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">
-              ${pend('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}
-              <div class="bk-champion">★ Campeón Clausura 2026</div>
+              ${pOf('F') ? cruce('F') : pend('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}
+              <div class="bk-champion">★ ${ganadorDe('F') ? 'Campeón Clausura 2026: ' + ganadorDe('F') : 'Campeón Clausura 2026'}</div>
+              ${pOf('TP') ? `<div class="bracket-col-title" style="margin-top:14px;">3° puesto</div>${cruce('TP')}` : ''}
             </div></div>
           </div></div>
         </div>
@@ -794,8 +795,8 @@
               ${cruce('SP1', s1[0], s1[1])}${cruce('SP2', s2[0], s2[1])}
             </div></div>
             <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">
-              ${pend('Final', gOr('SP1', 'Ganador SP1'), gOr('SP2', 'Ganador SP2'), 'final plata')}
-              <div class="bk-champion plata">★ Campeón Copa de Plata</div>
+              ${pOf('FP') ? cruce('FP') : pend('Final', gOr('SP1', 'Ganador SP1'), gOr('SP2', 'Ganador SP2'), 'final plata')}
+              <div class="bk-champion plata">★ ${ganadorDe('FP') ? 'Campeón Copa de Plata: ' + ganadorDe('FP') : 'Campeón Copa de Plata'}</div>
             </div></div>
           </div></div>
         </div>
@@ -803,6 +804,7 @@
       </div>`;
   }
 
+  const BK_LBL = { F: 'Gran final', FP: 'Final', TP: '3° puesto' };
   function renderProyeccionPlayoffs() {
     if (ZONA_UNICA && FMT.clausura && (FMT.clausura.cuartos || FMT.clausura.semis)) return renderProyeccionUnica();
     const pr = getProyeccionPlayoffs();
@@ -819,8 +821,8 @@
       const x = pOf(c.codigo); const ok = jugado(x); const g = ok ? ganadorDe(c.codigo) : null;
       const sc = t => ok ? (x.local === t ? x.golesL : x.golesV) : undefined;
       const pe = t => ok && x.penalesL != null ? (x.local === t ? x.penalesL : x.penalesV) : undefined;
-      return `<div class="bk-match">
-        <div class="bk-code"><span>${c.codigo}</span><span>${ok ? (x.penalesL != null || x.ganador ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : (det(x) || (c.sl ? `${c.sl} vs ${c.sv}` : 'A jugar'))}</span></div>
+      return `<div class="bk-match ${c.extra || ''}">
+        <div class="bk-code"><span>${BK_LBL[c.codigo] || c.codigo}</span><span>${ok ? (x.penalesL != null || x.ganador ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : (det(x) || (c.sl ? `${c.sl} vs ${c.sv}` : 'A jugar'))}</span></div>
         ${bkTeamHtml(c.local, { seed: c.sl, score: sc(c.local), pen: pe(c.local), win: g === c.local, lose: g && g !== c.local })}
         ${bkTeamHtml(c.visitante, { seed: c.sv, score: sc(c.visitante), pen: pe(c.visitante), win: g === c.visitante, lose: g && g !== c.visitante })}
       </div>`; };
@@ -853,10 +855,10 @@
               ${pOf('SF2') ? cruce({ codigo: 'SF2', local: pOf('SF2').local, visitante: pOf('SF2').visitante }) : pendiente('SF2', gOr('CF3', 'Ganador CF3'), gOr('CF4', 'Ganador CF4'))}
             </div></div>
             <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">
-              ${pendiente('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}
-              <div class="bk-champion">★ Campeón Clausura 2026</div>
+              ${pOf('F') ? cruce({ codigo: 'F', local: pOf('F').local, visitante: pOf('F').visitante, extra: 'final' }) : pendiente('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}
+              <div class="bk-champion">★ ${ganadorDe('F') ? 'Campeón Clausura 2026: ' + ganadorDe('F') : 'Campeón Clausura 2026'}</div>
               <div class="bracket-col-title" style="margin-top:14px;">3° puesto</div>
-              ${pendiente('3° puesto', tbd('Perdedor SF1'), tbd('Perdedor SF2'))}
+              ${pOf('TP') ? cruce({ codigo: 'TP', local: pOf('TP').local, visitante: pOf('TP').visitante, extra: '' }) : pendiente('3° puesto', tbd('Perdedor SF1'), tbd('Perdedor SF2'))}
             </div></div>
           </div></div>
         </div>
@@ -873,8 +875,8 @@
               ${pOf('SP2') ? cruce({ codigo: 'SP2', local: pOf('SP2').local, visitante: pOf('SP2').visitante }) : pendiente('SF2', gOr('CP2', 'Ganador CP2'), gOr('CP3', 'Ganador CP3'))}
             </div></div>
             <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">
-              ${pendiente('Final', gOr('SP1', 'Ganador SF1'), gOr('SP2', 'Ganador SF2'), 'final plata')}
-              <div class="bk-champion plata">★ Campeón Copa de Plata</div>
+              ${pOf('FP') ? cruce({ codigo: 'FP', local: pOf('FP').local, visitante: pOf('FP').visitante, extra: 'final plata' }) : pendiente('Final', gOr('SP1', 'Ganador SF1'), gOr('SP2', 'Ganador SF2'), 'final plata')}
+              <div class="bk-champion plata">★ ${ganadorDe('FP') ? 'Campeón Copa de Plata: ' + ganadorDe('FP') : 'Campeón Copa de Plata'}</div>
             </div></div>
           </div></div>
         </div>
@@ -3318,7 +3320,7 @@
       const ps = sel.map(x => ({
         local: x.local, visitante: x.visitante, golesL: x.golesL, golesV: x.golesV, penalesL: x.penalesL, penalesV: x.penalesV,
         estado: jug(x) ? 'finalizado' : 'pendiente', ganadorPen: x.penalesL == null ? x.ganador : null, dia: x.dia, hora: x.hora,
-        cancha: (x.cancha || '') + (x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
+        cancha: (x.cancha || '') + (x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
       const dias = [...new Set(ps.map(p => p.dia).filter(Boolean))];
       const rs = [...new Set(sel.map(x => x.ronda))];
       return { nombre: rs.length === 1 ? rs[0] : 'Playoffs', dia: dias.join(' y '), partidos: ps, playoffs: true };

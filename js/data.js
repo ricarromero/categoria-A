@@ -2487,6 +2487,42 @@ const LIGA_DATA = {
           "penalesL": 1,
           "penalesV": 3,
           "oficial": true
+        },
+        {
+          "codigo": "TP",
+          "n": 52,
+          "copa": "Fase Campeonato",
+          "ronda": "3° puesto",
+          "local": "Jägermeister",
+          "visitante": "Minaster City",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "16:20",
+          "cancha": "Cancha de Fútbol"
+        },
+        {
+          "codigo": "F",
+          "n": 51,
+          "copa": "Fase Campeonato",
+          "ronda": "Final",
+          "local": "Otro Equipo",
+          "visitante": "Constructores",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "20:30",
+          "cancha": "Cancha de Fútbol"
+        },
+        {
+          "codigo": "FP",
+          "n": 61,
+          "copa": "Copa de Plata",
+          "ronda": "Final",
+          "local": "Antorcha",
+          "visitante": "Nottingham",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "19:00",
+          "cancha": "Cancha de Rugby"
         }
       ],
       "informeCuartos": "Cuartos de final"
