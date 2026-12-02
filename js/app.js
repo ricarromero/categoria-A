@@ -1190,10 +1190,47 @@
   // =========================================================================
   // CRONOLOGÍA COMPLETA DE PARTIDOS (ÚLTIMOS 5 REALES)
   // =========================================================================
+  // Partidos jugados de los playoffs del Clausura (crucesOficiales), del más reciente al más viejo
+  const PO_FASE = cod => cod === 'F' || cod === 'FP' ? 'Final' : cod === 'TP' ? '3° Puesto' : /^S/.test(cod) ? 'Semifinal' : 'Cuartos';
+  function clausuraPlayoffMatches() {
+    const co = DATA.clausura && DATA.clausura.crucesOficiales;
+    return ((co && co.partidos) || [])
+      .filter(m => typeof m.golesL === 'number' && typeof m.golesV === 'number')
+      .slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')) || String(b.hora || '').localeCompare(String(a.hora || '')));
+  }
+  function aperturaPlayoffMatches() {
+    const p = DATA.apertura && DATA.apertura.playoffs; if (!p) return [];
+    return [p.faseCampeonato?.final, p.copaPlata?.final, p.faseCampeonato?.tercerPuesto, ...(p.faseCampeonato?.semifinales || []), ...(p.copaPlata?.semifinales || []), ...(p.faseCampeonato?.cuartos || []), ...(p.copaPlata?.cuartos || [])]
+      .filter(m => m && typeof m.golesL === 'number' && typeof m.golesV === 'number');
+  }
+
   function getTeamChronologicalMatches(teamName) {
     const list = [];
     if (!teamName) return list;
     const target = teamName.trim().toLowerCase();
+
+    // 0. Playoffs Clausura (más recientes primero)
+    clausuraPlayoffMatches().forEach(m => {
+      const lMatch = m.local?.trim().toLowerCase() === target;
+      const vMatch = m.visitante?.trim().toLowerCase() === target;
+      if (!lMatch && !vMatch) return;
+      list.push({
+        torneo: 'Clausura Playoffs',
+        faseLabel: `${m.copa === 'Copa de Plata' ? 'Plata ' : ''}${PO_FASE(m.codigo)}`,
+        fechaNum: 20,
+        esLocal: lMatch,
+        local: m.local,
+        visitante: m.visitante,
+        rival: lMatch ? m.visitante : m.local,
+        golesL: m.golesL,
+        golesV: m.golesV,
+        gf: lMatch ? m.golesL : m.golesV,
+        gc: lMatch ? m.golesV : m.golesL,
+        penalesL: m.penalesL != null ? m.penalesL : undefined,
+        penalesV: m.penalesV != null ? m.penalesV : undefined,
+        nota: m.provisorio ? 'Resultado provisorio' : ''
+      });
+    });
 
     // 1. Clausura F3 -> F2 -> F1
     const clFechas = DATA.clausura.fechas || [];
@@ -1417,6 +1454,11 @@
         }
       });
     });
+    // Playoffs (sin zona: solo cuando se miran todas las zonas)
+    if (!zona || zona === 'todas') {
+      if (torneo !== 'apertura') clausuraPlayoffMatches().forEach(m => matches.push({ ...m, estado: 'finalizado', fechaNombre: 'Playoffs Clausura', playoff: true }));
+      if (torneo !== 'clausura') aperturaPlayoffMatches().forEach(m => matches.push({ ...m, estado: 'finalizado', fechaNombre: 'Playoffs Apertura', playoff: true }));
+    }
     return matches;
   }
 
@@ -1514,8 +1556,8 @@
       st.gfPorPJ = st.pj > 0 ? parseFloat((st.gf / st.pj).toFixed(2)) : 0;
       st.gcPorPJ = st.pj > 0 ? parseFloat((st.gc / st.pj).toFixed(2)) : 0;
 
-      // Forma y racha del torneo elegido (Apertura, Clausura o ambos en Anual), sin playoffs
-      const torneosValidos = t === 'clausura' ? ['Clausura'] : t === 'apertura' ? ['Apertura'] : ['Clausura', 'Apertura'];
+      // Forma y racha del torneo elegido (Apertura, Clausura o ambos en Anual), con playoffs
+      const torneosValidos = t === 'clausura' ? ['Clausura', 'Clausura Playoffs'] : t === 'apertura' ? ['Apertura', 'Apertura Playoffs'] : ['Clausura', 'Clausura Playoffs', 'Apertura', 'Apertura Playoffs'];
       const teamMatches = getTeamChronologicalMatches(st.equipo).filter(m => torneosValidos.includes(m.torneo));
       const resultados = teamMatches.map(m => (m.gf > m.gc ? 'V' : m.gf === m.gc ? 'E' : 'D'));
       st.ultimos5 = resultados.slice(0, 5);
@@ -1613,7 +1655,7 @@
       <div class="stats-header-banner">
         <div class="section-title">
           <h2 style="font-family:var(--f-display); font-size:2.2rem; text-transform:uppercase; letter-spacing:0.02em;">Estadísticas</h2>
-          <span style="font-size:0.9rem; color:var(--muted); font-weight:600;">${torneoTitle} · ${totalPJ} partidos con resultado oficial</span>
+          <span style="font-size:0.9rem; color:var(--muted); font-weight:600;">${torneoTitle} · ${totalPJ} partidos jugados (fase regular y playoffs)</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
           <div class="pill-group" role="tablist" aria-label="Seleccionar Torneo Stats">
@@ -2723,7 +2765,7 @@
 
     // Obtener todos los partidos de Apertura y Clausura
     const allMatches = getTeamChronologicalMatches(team.nombre);
-    const clMatches = allMatches.filter(m => m.torneo === 'Clausura');
+    const clMatches = allMatches.filter(m => m.torneo.startsWith('Clausura'));
     const apMatches = allMatches.filter(m => m.torneo.startsWith('Apertura'));
 
     const statsClausura = calcTeamTournamentStats(clMatches);
