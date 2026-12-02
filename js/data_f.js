@@ -1023,7 +1023,8 @@
             "estado": "pendiente",
             "nota": "",
             "hora": "23:10",
-            "cancha": "Cancha de Sintético"
+            "cancha": "Cancha de Sintético",
+            "dia": "Viernes 04/12"
           },
           {
             "zona": "Zona única",
@@ -1035,7 +1036,7 @@
             "nota": "Fecha libre Gladiadoras"
           }
         ],
-        "dia": "Jueves 3 de diciembre"
+        "dia": "Jueves 3 y viernes 4 de diciembre"
       }
     ],
     "tablas": {
