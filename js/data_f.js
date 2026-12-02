@@ -992,12 +992,15 @@
         "partidos": [
           {
             "zona": "Zona única",
-            "local": "Deportivo VAR",
-            "visitante": "Galana",
+            "local": "Inter",
+            "visitante": "Constructoras",
             "golesL": null,
             "golesV": null,
             "estado": "pendiente",
-            "nota": ""
+            "nota": "",
+            "dia": "Jueves 03/12",
+            "hora": "21:00",
+            "cancha": "Cancha de Sintético"
           },
           {
             "zona": "Zona única",
@@ -1006,16 +1009,21 @@
             "golesL": null,
             "golesV": null,
             "estado": "pendiente",
-            "nota": ""
+            "nota": "",
+            "dia": "Jueves 03/12",
+            "hora": "22:00",
+            "cancha": "Cancha de Sintético"
           },
           {
             "zona": "Zona única",
-            "local": "Constructoras",
-            "visitante": "Inter",
+            "local": "Deportivo VAR",
+            "visitante": "Galana",
             "golesL": null,
             "golesV": null,
             "estado": "pendiente",
-            "nota": ""
+            "nota": "",
+            "hora": "23:10",
+            "cancha": "Cancha de Sintético"
           },
           {
             "zona": "Zona única",
@@ -1026,7 +1034,8 @@
             "estado": "libre",
             "nota": "Fecha libre Gladiadoras"
           }
-        ]
+        ],
+        "dia": "Jueves 3 de diciembre"
       }
     ],
     "tablas": {
