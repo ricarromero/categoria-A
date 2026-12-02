@@ -1916,6 +1916,42 @@
           "fecha": "2026-11-29",
           "hora": "12:40",
           "cancha": "Cancha de Rugby"
+        },
+        {
+          "codigo": "TP",
+          "n": 52,
+          "copa": "Fase Campeonato",
+          "ronda": "3° puesto",
+          "local": "Descarte",
+          "visitante": "De Zurda",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "15:00",
+          "cancha": "Cancha de Fútbol"
+        },
+        {
+          "codigo": "F",
+          "n": 51,
+          "copa": "Fase Campeonato",
+          "ronda": "Final",
+          "local": "Central",
+          "visitante": "Necaxa",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "19:10",
+          "cancha": "Cancha de Fútbol"
+        },
+        {
+          "codigo": "FP",
+          "n": 61,
+          "copa": "Copa de Plata",
+          "ronda": "Final",
+          "local": "Geología",
+          "visitante": "Gol en Contra",
+          "dia": "Sábado 05/12",
+          "fecha": "2026-12-05",
+          "hora": "17:40",
+          "cancha": "Cancha de Rugby"
         }
       ],
       "informeCuartos": "Cuartos de final"
