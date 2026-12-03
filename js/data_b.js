@@ -1879,7 +1879,10 @@
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "11:20",
-          "cancha": "Cancha de Fútbol"
+          "cancha": "Cancha de Fútbol",
+          "golesL": 1,
+          "golesV": 0,
+          "oficial": true
         },
         {
           "codigo": "SF2",
@@ -1891,7 +1894,12 @@
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "12:40",
-          "cancha": "Cancha de Fútbol"
+          "cancha": "Cancha de Fútbol",
+          "golesL": 0,
+          "golesV": 0,
+          "penalesL": 3,
+          "penalesV": 0,
+          "oficial": true
         },
         {
           "codigo": "SP1",
@@ -1903,7 +1911,12 @@
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "11:20",
-          "cancha": "Cancha de Rugby"
+          "cancha": "Cancha de Rugby",
+          "golesL": 1,
+          "golesV": 1,
+          "penalesL": 4,
+          "penalesV": 5,
+          "oficial": true
         },
         {
           "codigo": "SP2",
@@ -1915,7 +1928,12 @@
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "12:40",
-          "cancha": "Cancha de Rugby"
+          "cancha": "Cancha de Rugby",
+          "golesL": 2,
+          "golesV": 2,
+          "penalesL": 7,
+          "penalesV": 8,
+          "oficial": true
         },
         {
           "codigo": "TP",
@@ -1954,7 +1972,8 @@
           "cancha": "Cancha de Rugby"
         }
       ],
-      "informeCuartos": "Cuartos de final"
+      "informeCuartos": "Cuartos de final",
+      "informeSemis": "Semifinales"
     },
     "tablas": {
       "zonaA": [
@@ -2199,6 +2218,12 @@
       },
       {
         "pos": 5,
+        "jugador": "Segovia, Pascual",
+        "equipo": "Dep. La Verna",
+        "goles": 4
+      },
+      {
+        "pos": 5,
         "jugador": "Goldfarb Santiago",
         "equipo": "F90",
         "goles": 4
@@ -2213,12 +2238,6 @@
         "pos": 5,
         "jugador": "Noe, Geronimo",
         "equipo": "Gol en Contra",
-        "goles": 4
-      },
-      {
-        "pos": 5,
-        "jugador": "Vega Muñoz, Isaias Gabriel",
-        "equipo": "Malvinas",
         "goles": 4
       }
     ]
@@ -2355,18 +2374,18 @@
     {
       "jugador": "Toledo, Alan",
       "equipo": "De Zurda",
-      "sancion": "Suspensión provisoria",
-      "articulo": "A resolver por el Tribunal",
+      "sancion": "Hasta 31/08/2027",
+      "articulo": "Art. 28 inc. \"B\"",
       "motivo": "",
-      "estado": "Provisoria"
+      "estado": "Vigente"
     },
     {
       "jugador": "Roldán, Gabriel",
       "equipo": "De Zurda",
-      "sancion": "Suspensión provisoria",
-      "articulo": "A resolver por el Tribunal",
+      "sancion": "Hasta 31/12/2027",
+      "articulo": "Art. 22 inc. \"B\"",
       "motivo": "",
-      "estado": "Provisoria"
+      "estado": "Vigente"
     },
     {
       "jugador": "Vilanova, Ignacio",
@@ -2375,6 +2394,54 @@
       "articulo": "Art. 26 inc \"B\"",
       "motivo": "",
       "estado": "Vigente (0/2)"
+    },
+    {
+      "jugador": "Peñaloza, Maximiliano",
+      "equipo": "Central",
+      "sancion": "3 Partidos",
+      "articulo": "Art. 23 inc \"A\"",
+      "motivo": "",
+      "estado": "Vigente (0/3)"
+    },
+    {
+      "jugador": "Gallastegui, Nahuel",
+      "equipo": "Central",
+      "sancion": "Hasta 31/08/2027",
+      "articulo": "Art. 28 inc. \"B\"",
+      "motivo": "",
+      "estado": "Vigente"
+    },
+    {
+      "jugador": "Balmaceda, Marcos",
+      "equipo": "Descarte",
+      "sancion": "1 Partido",
+      "articulo": "Art. 26 inc \"C\"",
+      "motivo": "",
+      "estado": "Vigente (0/1)"
+    },
+    {
+      "jugador": "Espinola, Rodrigo",
+      "equipo": "De Zurda",
+      "sancion": "2 Partidos",
+      "articulo": "Art. 26 inc \"B\"",
+      "motivo": "",
+      "estado": "Vigente (0/2)"
+    },
+    {
+      "jugador": "Funes, Matías",
+      "equipo": "Agrimensura",
+      "sancion": "Suspensión provisoria",
+      "articulo": "A resolver por el Tribunal",
+      "motivo": "",
+      "estado": "Provisoria"
+    },
+    {
+      "jugador": "Trigos, Nazareno",
+      "equipo": "Geología",
+      "sancion": "Suspensión provisoria",
+      "articulo": "A resolver por el Tribunal",
+      "motivo": "",
+      "estado": "Provisoria"
     }
   ],
   "tablaAnualFuente": "Actualizada tras la Fecha 7 del Clausura: puntos divididos en partidos jugados (la fecha libre no cuenta)",

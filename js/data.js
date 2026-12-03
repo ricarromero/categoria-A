@@ -2264,24 +2264,30 @@ const LIGA_DATA = {
     "goleadores": [
       {
         "pos": 1,
+        "jugador": "Quiroga, Maximiliano",
+        "equipo": "Nottingham",
+        "goles": 9
+      },
+      {
+        "pos": 2,
         "jugador": "Albornó, Sergio Damián",
         "equipo": "Red Bull",
         "goles": 8
       },
       {
-        "pos": 2,
+        "pos": 3,
         "jugador": "Salinas, Guillermo",
         "equipo": "Minaster City",
         "goles": 6
       },
       {
         "pos": 3,
-        "jugador": "Quiroga, Maximiliano",
-        "equipo": "Nottingham",
+        "jugador": "Trozzi, Leonel Ángel",
+        "equipo": "Otro Equipo",
         "goles": 6
       },
       {
-        "pos": 4,
+        "pos": 5,
         "jugador": "Gaitán, Axel",
         "equipo": "C-Lesión",
         "goles": 5
@@ -2293,33 +2299,27 @@ const LIGA_DATA = {
         "goles": 5
       },
       {
-        "pos": 6,
-        "jugador": "Trozzi, Leonel Ángel",
-        "equipo": "Otro Equipo",
+        "pos": 5,
+        "jugador": "Castro Cerdera, Tobías",
+        "equipo": "Red Bull",
         "goles": 5
       },
       {
-        "pos": 7,
+        "pos": 8,
         "jugador": "Grassano Gómez, Santino",
         "equipo": "Aston",
         "goles": 4
       },
       {
         "pos": 8,
+        "jugador": "Sánchez Usuna, Mateo Esequiel",
+        "equipo": "C-Lesión",
+        "goles": 4
+      },
+      {
+        "pos": 8,
         "jugador": "Aguilera, Tomás Ezequiel",
         "equipo": "Constructores",
-        "goles": 4
-      },
-      {
-        "pos": 9,
-        "jugador": "Ortiz, Eduardo Mateo",
-        "equipo": "Constructores",
-        "goles": 4
-      },
-      {
-        "pos": 10,
-        "jugador": "Beja, Augusto",
-        "equipo": "Jägermeister",
         "goles": 4
       }
     ],
@@ -2337,7 +2337,10 @@ const LIGA_DATA = {
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "14:00",
-          "cancha": "Cancha de Fútbol"
+          "cancha": "Cancha de Fútbol",
+          "golesL": 2,
+          "golesV": 1,
+          "oficial": true
         },
         {
           "codigo": "SF2",
@@ -2349,7 +2352,10 @@ const LIGA_DATA = {
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "15:30",
-          "cancha": "Cancha de Fútbol"
+          "cancha": "Cancha de Fútbol",
+          "golesL": 0,
+          "golesV": 1,
+          "oficial": true
         },
         {
           "codigo": "SP1",
@@ -2361,7 +2367,10 @@ const LIGA_DATA = {
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "14:00",
-          "cancha": "Cancha de Rugby"
+          "cancha": "Cancha de Rugby",
+          "golesL": 6,
+          "golesV": 2,
+          "oficial": true
         },
         {
           "codigo": "SP2",
@@ -2373,7 +2382,10 @@ const LIGA_DATA = {
           "dia": "Domingo 29/11",
           "fecha": "2026-11-29",
           "hora": "15:30",
-          "cancha": "Cancha de Rugby"
+          "cancha": "Cancha de Rugby",
+          "golesL": 0,
+          "golesV": 3,
+          "oficial": true
         },
         {
           "codigo": "CF1",
@@ -2525,7 +2537,8 @@ const LIGA_DATA = {
           "cancha": "Cancha de Rugby"
         }
       ],
-      "informeCuartos": "Cuartos de final"
+      "informeCuartos": "Cuartos de final",
+      "informeSemis": "Semifinales"
     }
   },
   "sanciones": [
@@ -2682,36 +2695,12 @@ const LIGA_DATA = {
       "estado": "Vigente"
     },
     {
-      "jugador": "Irustia, Lautaro",
-      "equipo": "Nottingham",
-      "sancion": "5 Partidos",
-      "articulo": "Art. 28 inc \"B\"",
-      "motivo": "Sanción disciplinaria Fecha 4",
-      "estado": "Cumplió 4 (Resta 1)"
-    },
-    {
-      "jugador": "DT: Acosta, Santiago",
-      "equipo": "Minaster City",
-      "sancion": "6 Partidos",
-      "articulo": "Art. 23 inc \"A\"",
-      "motivo": "Sanción disciplinaria Fecha 4",
-      "estado": "Cumplió 5 (Resta 1)"
-    },
-    {
-      "jugador": "Boero, Gerónimo",
-      "equipo": "Nottingham",
-      "sancion": "4 Partidos",
-      "articulo": "Art. 23 inc \"A\"",
-      "motivo": "Sanción Fecha 5",
-      "estado": "Cumplió 3 (Resta 1)"
-    },
-    {
       "jugador": "López, Camilo",
       "equipo": "Calise",
       "sancion": "5 Partidos",
       "articulo": "Art. 25 inc \"B\"",
       "motivo": "Suspensión provisoria",
-      "estado": "Cumplió 3 (Resta 2)"
+      "estado": "Cumplió 4 (Resta 1)"
     },
     {
       "jugador": "Cuevas, Mateo",
@@ -2743,7 +2732,7 @@ const LIGA_DATA = {
       "sancion": "5 Partidos",
       "articulo": "Art. 22 inc \"A\"",
       "motivo": "Sanción Fecha 7",
-      "estado": "Cumplió 1 (Resta 4)"
+      "estado": "Cumplió 2 (Resta 3)"
     },
     {
       "jugador": "Rodríguez, Alejandro",
@@ -2759,7 +2748,7 @@ const LIGA_DATA = {
       "sancion": "2 Partidos",
       "articulo": "Art. 23 inc \"A\"",
       "motivo": "",
-      "estado": "Vigente (0/2)"
+      "estado": "Cumplió 1 (Resta 1)"
     },
     {
       "jugador": "Chía, Juan Cruz",
@@ -2767,31 +2756,7 @@ const LIGA_DATA = {
       "sancion": "3 Partidos",
       "articulo": "Art. 23 inc \"A\"",
       "motivo": "",
-      "estado": "Vigente (0/3)"
-    },
-    {
-      "jugador": "Benegas, Joaquín",
-      "equipo": "De Primera",
-      "sancion": "1 Partido",
-      "articulo": "Art. 26 inc \"C\"",
-      "motivo": "",
-      "estado": "Vigente (0/1)"
-    },
-    {
-      "jugador": "Peralta, Ángel",
-      "equipo": "De Primera",
-      "sancion": "1 Partido",
-      "articulo": "Art. 26 inc \"C\"",
-      "motivo": "",
-      "estado": "Vigente (0/1)"
-    },
-    {
-      "jugador": "Villafañe, Tomás",
-      "equipo": "Eclipse",
-      "sancion": "1 Partido",
-      "articulo": "Art. 27 inc \"E\"",
-      "motivo": "",
-      "estado": "Vigente (0/1)"
+      "estado": "Cumplió 1 (Resta 2)"
     },
     {
       "jugador": "Martínez, Gonzalo",
@@ -2799,7 +2764,7 @@ const LIGA_DATA = {
       "sancion": "3 Partidos",
       "articulo": "Art. 23 inc \"A\"",
       "motivo": "",
-      "estado": "Vigente (0/3)"
+      "estado": "Cumplió 1 (Resta 2)"
     },
     {
       "jugador": "Núñez, Catriel",
@@ -2807,7 +2772,15 @@ const LIGA_DATA = {
       "sancion": "3 Partidos",
       "articulo": "Art. 23 inc \"A\"",
       "motivo": "",
-      "estado": "Vigente (0/3)"
+      "estado": "Cumplió 1 (Resta 2)"
+    },
+    {
+      "jugador": "Pardo, Agustín",
+      "equipo": "La Máquina",
+      "sancion": "Suspensión provisoria",
+      "articulo": "A resolver por el Tribunal",
+      "motivo": "",
+      "estado": "Provisoria"
     },
     {
       "jugador": "Equipo Calise",
