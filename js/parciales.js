@@ -235,7 +235,13 @@ window.LIGA_PARCIALES = {
    "golesV": 5,
    "por": "",
    "at": "2026-12-01T00:29:07.067Z"
+  },
+  "F|clausura|7|Inter|Constructoras": {
+   "golesL": 0,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-04T01:00:07.904Z"
   }
  },
- "actualizado": "2026-12-01T19:22:03.443Z"
+ "actualizado": "2026-12-04T01:00:08.166Z"
 };
