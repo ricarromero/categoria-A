@@ -271,7 +271,15 @@ window.LIGA_PARCIALES = {
    "golesV": 3,
    "por": "",
    "at": "2026-12-06T04:00:23.956Z"
+  },
+  "C|playoffs|61|Imputables FC|Defensa e Injusticia": {
+   "golesL": 1,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-06T15:39:15.926Z",
+   "penalesL": 5,
+   "penalesV": 4
   }
  },
- "actualizado": "2026-12-06T04:00:24.224Z"
+ "actualizado": "2026-12-06T15:39:16.181Z"
 };
