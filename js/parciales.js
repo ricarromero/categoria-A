@@ -307,7 +307,13 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-06T19:38:49.000Z",
    "penalesL": 6,
    "penalesV": 5
+  },
+  "C|playoffs|52|Flandria FC|Nacional": {
+   "golesL": 2,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-06T20:42:02.000Z"
   }
  },
- "actualizado": "2026-12-06T19:38:49.000Z"
+ "actualizado": "2026-12-06T20:42:02.000Z"
 };
