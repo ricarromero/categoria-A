@@ -265,7 +265,13 @@ window.LIGA_PARCIALES = {
    "golesV": 2,
    "por": "",
    "at": "2026-12-06T03:59:59.264Z"
+  },
+  "C|playoffs|51|Newcauce|Vial": {
+   "golesL": 2,
+   "golesV": 3,
+   "por": "",
+   "at": "2026-12-06T04:00:23.956Z"
   }
  },
- "actualizado": "2026-12-06T03:59:59.373Z"
+ "actualizado": "2026-12-06T04:00:24.224Z"
 };
