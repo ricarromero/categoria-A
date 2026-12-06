@@ -279,7 +279,13 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-06T15:39:15.926Z",
    "penalesL": 5,
    "penalesV": 4
+  },
+  "A|playoffs|61|Antorcha|Nottingham": {
+   "golesL": 0,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-06T15:40:09.810Z"
   }
  },
- "actualizado": "2026-12-06T15:39:16.181Z"
+ "actualizado": "2026-12-06T15:40:10.056Z"
 };
