@@ -253,7 +253,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-06T03:59:45.320Z"
+  },
+  "B|playoffs|52|Descarte|De Zurda": {
+   "golesL": 4,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-06T03:59:56.554Z"
   }
  },
- "actualizado": "2026-12-06T03:59:45.552Z"
+ "actualizado": "2026-12-06T03:59:56.690Z"
 };
