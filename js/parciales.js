@@ -291,7 +291,15 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-06T15:40:30.920Z"
+  },
+  "A|playoffs|52|Jägermeister|Minaster City": {
+   "golesL": 2,
+   "golesV": 2,
+   "por": "",
+   "at": "2026-12-06T15:41:18.931Z",
+   "penalesL": 3,
+   "penalesV": 4
   }
  },
- "actualizado": "2026-12-06T15:40:31.075Z"
+ "actualizado": "2026-12-06T15:41:19.172Z"
 };
