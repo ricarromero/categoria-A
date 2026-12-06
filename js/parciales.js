@@ -285,7 +285,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-06T15:40:09.810Z"
+  },
+  "F|clausura|7|Deportivo VAR|Galana": {
+   "golesL": 4,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-06T15:40:30.920Z"
   }
  },
- "actualizado": "2026-12-06T15:40:10.056Z"
+ "actualizado": "2026-12-06T15:40:31.075Z"
 };
