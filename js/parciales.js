@@ -299,7 +299,15 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-06T15:41:18.931Z",
    "penalesL": 3,
    "penalesV": 4
+  },
+  "B|playoffs|61|Geología|Gol en Contra": {
+   "golesL": 0,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-06T16:37:32.944Z",
+   "penalesL": 8,
+   "penalesV": 7
   }
  },
- "actualizado": "2026-12-06T15:41:19.172Z"
+ "actualizado": "2026-12-06T16:37:33.136Z"
 };
