@@ -304,10 +304,10 @@ window.LIGA_PARCIALES = {
    "golesL": 0,
    "golesV": 0,
    "por": "",
-   "at": "2026-12-06T16:37:32.944Z",
-   "penalesL": 8,
-   "penalesV": 7
+   "at": "2026-12-06T19:38:49.000Z",
+   "penalesL": 6,
+   "penalesV": 5
   }
  },
- "actualizado": "2026-12-06T16:37:33.136Z"
+ "actualizado": "2026-12-06T19:38:49.000Z"
 };
