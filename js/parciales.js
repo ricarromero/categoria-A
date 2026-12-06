@@ -247,7 +247,13 @@ window.LIGA_PARCIALES = {
    "golesV": 2,
    "por": "",
    "at": "2026-12-05T01:18:09.424Z"
+  },
+  "A|playoffs|51|Otro Equipo|Constructores": {
+   "golesL": 2,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-06T03:59:45.320Z"
   }
  },
- "actualizado": "2026-12-05T01:18:09.650Z"
+ "actualizado": "2026-12-06T03:59:45.552Z"
 };
