@@ -259,7 +259,13 @@ window.LIGA_PARCIALES = {
    "golesV": 0,
    "por": "",
    "at": "2026-12-06T03:59:56.554Z"
+  },
+  "B|playoffs|51|Central|Necaxa": {
+   "golesL": 0,
+   "golesV": 2,
+   "por": "",
+   "at": "2026-12-06T03:59:59.264Z"
   }
  },
- "actualizado": "2026-12-06T03:59:56.690Z"
+ "actualizado": "2026-12-06T03:59:59.373Z"
 };
