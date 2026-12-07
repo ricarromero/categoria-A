@@ -3493,6 +3493,7 @@
           <div class="ini-title"><h2>Próximos partidos</h2><span class="section-badge">Clausura 2026</span></div>
           ${ccBloque}${bloques || '<div class="ini-empty">Todavía no hay próximos partidos cargados.</div>'}
           <a class="ini-cc" href="${urlCat(CAT_DATOS.A ? 'A' : cats[0], 'challenger')}"><b>Copa Challenger</b><small>Ver el cuadro completo</small><em>→</em></a>
+          ${(() => { const F = window.LIGA_FOTOS || {}; const al = F.albumes || []; if (!al.length) return ''; const fs = F.fotografos || {}; const ids = [...new Set(al.flatMap(x => x.fotografos))]; return `<a class="ini-ft" href="${urlCat(CAT_DATOS.A ? 'A' : cats[0], 'fotos')}"><span class="ini-ft-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="ini-ft-tx"><b>Ver fotos</b><small>${al.length} álbumes de los partidos</small></span><span class="ini-ft-av">${ids.map(id => fs[id] && fs[id].logo ? `<img src="${escapeHtml(fs[id].logo)}" alt="" loading="lazy">` : '').join('')}</span><em>→</em></a>`; })()}
         </section>
         <aside class="ini-col">
           <div class="ini-title"><h2>Posiciones</h2></div>
