@@ -2129,7 +2129,8 @@
     wa: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
   };
-  function ftRonda(cod) { return /^S/.test(cod) ? 'Semifinales' : /^C/.test(cod) ? 'Cuartos' : 'Final'; }
+  function ftRonda(cod) { return /^S/.test(cod) ? 'Semifinales' : /^C/.test(cod) ? 'Cuartos' : 'Finales'; }
+  function ftEtapa(p) { return ({ F: 'Gran final', FP: 'Final', TP: '3° puesto' })[p.codigo] || ftRonda(p.codigo); }
   function ftFecha(p) {
     if (!p.fecha) return p.dia || '';
     const d = new Date(p.fecha + 'T12:00:00');
@@ -2164,7 +2165,7 @@
       const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
       const fots = a.fotografos.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-fot">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('');
       return `<article class="ft-card">
-        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(state.fotosRonda)} · ${escapeHtml(ftFecha(p))}</span></div>
+        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(ftEtapa(p))} · ${escapeHtml(ftFecha(p))}</span></div>
         <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
         ${fots}
         ${a.url ? `<a class="ft-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Ver álbum y comprar fotos →</a>` : '<span class="ft-btn ft-btn-off">Álbum disponible muy pronto</span>'}
