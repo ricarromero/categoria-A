@@ -23,6 +23,8 @@ window.LIGA_FOTOS = {
     { cat: 'A', codigo: 'F', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/otro-equipo-vs-constructores' },
     { cat: 'C', codigo: 'F', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/newcause-vs-vial-2' },
     { cat: 'C', codigo: 'FP', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/defensa-e-injusticia-vs-imputable' },
-    { cat: 'C', codigo: 'TP', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/nacional-vs-flandria' }
+    { cat: 'C', codigo: 'TP', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/nacional-vs-flandria' },
+    { cat: 'C', codigo: 'TP', fotografos: ['FYS'], url: 'https://levelpic.com/albums/sus-fotos-san-juan-2026-2' },
+    { cat: 'C', codigo: 'FP', fotografos: ['FYS'], url: 'https://levelpic.com/albums/sus-fotos-san-juan-2026' }
   ]
 };
