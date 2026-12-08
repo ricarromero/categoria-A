@@ -18,6 +18,11 @@ window.LIGA_FOTOS = {
     { cat: 'C', codigo: 'TP', fotografos: ['VER'], url: 'https://levelpic.com/albums/nacional-vs-flandria-san-juan-2026' },
     { cat: 'B', codigo: 'FP', fotografos: ['EMA'], url: 'https://picsel.app/event/rbj46mwb2rex8q80ez24eeu1' },
     { cat: 'C', codigo: 'FP', fotografos: ['EMA'], url: 'https://picsel.app/event/vms8asi5z96h2vuvnccjf13z' },
-    { cat: 'B', codigo: 'F', fotografos: ['EMA'], url: 'https://picsel.app/event/rb24gyl3y7vutudmall6k6yc' }
+    { cat: 'B', codigo: 'F', fotografos: ['EMA'], url: 'https://picsel.app/event/rb24gyl3y7vutudmall6k6yc' },
+    { cat: 'B', codigo: 'F', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/necaxa-vs-central' },
+    { cat: 'A', codigo: 'F', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/otro-equipo-vs-constructores' },
+    { cat: 'C', codigo: 'F', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/newcause-vs-vial-2' },
+    { cat: 'C', codigo: 'FP', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/defensa-e-injusticia-vs-imputable' },
+    { cat: 'C', codigo: 'TP', fotografos: ['OM'], url: 'https://octavio-mercado.photobase.app/nacional-vs-flandria' }
   ]
 };
