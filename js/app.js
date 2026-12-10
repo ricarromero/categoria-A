@@ -3414,14 +3414,15 @@
       const g = promoGanador(x);
       const det = g ? `${g === 'L' ? x.local : x.visitante} juega en la ${g === 'L' ? x.catL : x.catV} 2027${x.golesL === x.golesV ? ' (empate: ventaja de categoría)' : ''}` : '';
       return `<a class="ini-match ${jug(x) ? 'jugado' : ''}" href="${urlCat(linkCat || x.catV, 'posiciones')}" title="${escapeHtml(det)}">
-          <span class="ini-time">${x.hora || ''}</span>
+          <span class="ini-time">${x.hora || '<small>A conf.</small>'}</span>
           <span class="ini-team">${tag(x.catL)} ${escapeHtml(x.local)}${crest(x.local)}</span>
           ${jug(x) ? `<span class="ini-score">${x.golesL}<i>-</i>${x.golesV}</span>` : '<span class="ini-vs">vs</span>'}
           <span class="ini-team r">${crest(x.visitante)}${escapeHtml(x.visitante)} ${tag(x.catV)}</span>
-          ${jug(x) ? `<span class="ini-cancha ini-final">${x.provisorio ? 'Prov.' : 'Final'}</span>` : `<span class="ini-cancha">${escapeHtml((x.cancha || '').replace('Cancha de ', ''))}</span>`}
+          ${jug(x) ? `<span class="ini-cancha ini-final">${x.provisorio ? 'Prov.' : 'Final'}</span>` : `<span class="ini-cancha">${escapeHtml((x.cancha || 'A conf.').replace('Cancha de ', ''))}</span>`}
         </a>${det ? `<div class="promo-res">↳ ${escapeHtml(det)}</div>` : x.definir ? `<div class="promo-res">↳ ${escapeHtml(x.definir)}</div>` : ''}`;
     }).join('');
     const dias = [...new Set(ps.map(x => x.dia).filter(Boolean))];
+    if (ps.some(x => !x.dia)) dias.push('A confirmar');
     return `<div class="ini-block ini-cat-PR">
         <div class="ini-block-head">
           <span class="ini-chip">⇅</span>
