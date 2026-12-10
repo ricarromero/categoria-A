@@ -4594,3 +4594,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .ini-ft-av img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid #2A2A2A; margin-left: -8px; }
 .ini-ft em { font-style: normal; font-weight: 900; font-size: 1.2rem; }
 @media (max-width: 420px) { .ini-ft-av img { width: 24px; height: 24px; } }
+
+/* Promoción entre categorías */
+.ini-cat-PR { --cc: #4B4F9E; }
+.ini-cat-PR .ini-chip { background: linear-gradient(135deg, #2F6CA8, #22814D 55%, #D9770B); }
+.promo-cat { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; flex: none; }
+.promo-cat-A { background: #2F6CA8; } .promo-cat-B { background: #22814D; } .promo-cat-C { background: #D9770B; }
+.promo-res { font-size: 12px; font-weight: 600; opacity: .75; padding: 0 14px 8px 62px; }
+.promo-anual { margin: 0 0 16px; }

@@ -82,6 +82,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <script src="../js/data_c.js"></script>
 <script src="../js/data_f.js"></script>
 <script src="../js/data_bc.js"></script>
+<script src="../js/promocion.js"></script>
 <script src="../js/parciales.js"></script>
 <script src="../js/parciales_apply.js"></script>
 <script src="../js/cc_model.js"></script>
@@ -91,9 +92,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DATOS = { A: window.LIGA_DATA, B: window.LIGA_DATA_B, C: window.LIGA_DATA_C, F: window.LIGA_DATA_F };
-  const COL = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: 'linear-gradient(135deg,#D1238C,#8B2FC9)', CC: 'linear-gradient(135deg,#C62828,#7A1630)' };
-  const NOM = { A: 'Categoría A', B: 'Categoría B', C: 'Categoría C', F: 'Liga Femenina', CC: 'Copa Challenger' };
-  const TABS = ['A', 'B', 'C', 'F', 'CC'];
+  const COL = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: 'linear-gradient(135deg,#D1238C,#8B2FC9)', CC: 'linear-gradient(135deg,#C62828,#7A1630)', P: 'linear-gradient(135deg,#2F6CA8,#22814D,#D9770B)' };
+  const NOM = { A: 'Categoría A', B: 'Categoría B', C: 'Categoría C', F: 'Liga Femenina', CC: 'Copa Challenger', P: 'Promoción' };
+  const TABS = ['A', 'B', 'C', 'F', 'CC'].concat(window.LIGA_PROMOCION ? ['P'] : []);
   const RONDA = { 1: '16avos', 2: 'Octavos', 3: 'Cuartos', 4: 'Semifinal', 5: 'Final' };
   const PARC = Object.assign({}, (window.LIGA_PARCIALES && window.LIGA_PARCIALES.resultados) || {});
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -143,9 +144,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
   function render() {
     if (!TABS.includes(CAT)) CAT = 'A';
-    $('#tabs').innerHTML = TABS.map(c => `<button class="tab ${c === CAT ? 'on' : ''}" data-c="${c}" style="background:${COL[c]}">${c === 'CC' ? 'Copa' : c}</button>`).join('');
+    $('#tabs').innerHTML = TABS.map(c => `<button class="tab ${c === CAT ? 'on' : ''}" data-c="${c}" style="background:${COL[c]}">${c === 'CC' ? 'Copa' : c === 'P' ? 'Promo' : c}</button>`).join('');
     document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { CAT = b.dataset.c; ls.set('carga_cat', CAT); render(); }));
     if (CAT === 'CC') return renderCopa();
+    if (CAT === 'P') return renderPromo();
     const D = DATOS[CAT];
     const grupos = D ? fechasDe(D) : [];
     const PO = ((D && D.clausura && D.clausura.crucesOficiales && D.clausura.crucesOficiales.partidos) || []).filter(x => x.golesL == null || x.provisorio);
@@ -190,10 +192,23 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     document.querySelectorAll('.m').forEach(bind);
   }
 
+  // Promoción entre categorías: si empatan gana la categoría más alta (no hay penales)
+  function renderPromo() {
+    const PR = ((window.LIGA_PROMOCION && window.LIGA_PROMOCION.partidos) || []).filter(x => x.golesL == null || x.provisorio);
+    if (!PR.length) { $('#lista').innerHTML = `<div class="empty">No hay partidos de promoción para cargar.</div>`; return; }
+    const todos = { equipos: [].concat(...['A', 'B', 'C'].map(c => (DATOS[c] && DATOS[c].equipos) || [])) };
+    $('#lista').innerHTML = `<div class="fh"><b>Promoción</b><span>Si empatan, gana la categoría más alta</span></div>` + PR.map(x => {
+      const p = { local: x.local, visitante: x.visitante, dia: x.dia, hora: x.hora, cancha: x.cancha, estado: x.golesL != null ? 'finalizado' : 'pendiente', golesL: x.golesL, golesV: x.golesV };
+      return card(todos, { numero: x.n }, p, x.catL + ' vs ' + x.catV, 'promocion');
+    }).join('');
+    document.querySelectorAll('.m').forEach(bind);
+  }
+
   function card(D, f, p, codigo, torneo) {
     const copa = CAT === 'CC' || torneo === 'playoffs';
     torneo = CAT === 'CC' ? 'challenger' : (torneo || 'clausura');
     const clave = [CAT === 'CC' ? 'A' : CAT, torneo, f.numero, p.local, p.visitante].join('|');
+    const promo = torneo === 'promocion';
     const r = PARC[clave];
     const tiene = p.estado === 'finalizado';
     const gl = tiene ? p.golesL : '', gv = tiene ? p.golesV : '';
@@ -202,17 +217,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     return `<div class="m ${tiene ? 'hecho' : ''}" data-clave="${esc(clave)}" data-torneo="${torneo}" data-fecha="${f.numero}" data-local="${esc(p.local)}" data-visitante="${esc(p.visitante)}">
       <div class="mt"><span>${codigo ? esc(codigo) + ' · ' : ''}${esc(det || 'Horario a confirmar')}</span><span>${tiene ? `<span class="badge">Cargado</span>` : ''}</span></div>
       <div class="row">
-        <div class="ln"><div class="tm">${escudo(D, p.local) ? `<img src="${esc(escudo(D, p.local))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.local)}</span><small>${copa ? '' : 'Local'}</small></div>
+        <div class="ln"><div class="tm">${escudo(D, p.local) ? `<img src="${esc(escudo(D, p.local))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.local)}</span><small>${copa || promo ? '' : 'Local'}</small></div>
           <input class="g gl" type="number" inputmode="numeric" min="0" max="50" value="${gl}" aria-label="Goles ${esc(p.local)}"></div>
-        <div class="ln"><div class="tm">${escudo(D, p.visitante) ? `<img src="${esc(escudo(D, p.visitante))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.visitante)}</span><small>${copa ? '' : 'Visitante'}</small></div>
+        <div class="ln"><div class="tm">${escudo(D, p.visitante) ? `<img src="${esc(escudo(D, p.visitante))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.visitante)}</span><small>${copa || promo ? '' : 'Visitante'}</small></div>
           <input class="g gv" type="number" inputmode="numeric" min="0" max="50" value="${gv}" aria-label="Goles ${esc(p.visitante)}"></div>
       </div>
-      <div class="extra ${pen || (r && r.nota) ? 'on' : ''}">
+      <div class="extra ${pen || (r && r.nota) ? 'on' : ''}" ${promo ? 'hidden' : ''}>
         <div><label>Penales ${esc(p.local)}</label><input class="pl" type="number" inputmode="numeric" min="0" max="50" value="${pen ? p.penalesL : ''}"></div>
         <div><label>Penales ${esc(p.visitante)}</label><input class="pv" type="number" inputmode="numeric" min="0" max="50" value="${pen ? p.penalesV : ''}"></div>
         <div class="full" ${copa ? 'hidden' : ''}><label>Nota (opcional)</label><input class="nota" type="text" maxlength="80" placeholder="${copa ? 'Si empatan, cargá los penales arriba' : 'Ej: No se presentó Timba'}" value="${esc(r && r.nota ? r.nota : '')}"></div>
       </div>
-      <div class="acts"><button class="btn guardar">Guardar</button>${r ? '<button class="del borrar">Borrar</button>' : ''}<button class="mas">${copa ? 'Penales' : 'Penales / nota'}</button><span class="st"></span></div>
+      <div class="acts"><button class="btn guardar">Guardar</button>${r ? '<button class="del borrar">Borrar</button>' : ''}<button class="mas" ${promo ? 'hidden' : ''}>${copa ? 'Penales' : 'Penales / nota'}</button><span class="st"></span></div>
     </div>`;
   }
 

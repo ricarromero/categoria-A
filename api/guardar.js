@@ -5,8 +5,8 @@ const crypto = require('crypto');
 
 const REPO = 'ricarromero/categoria-A';
 const RUTA = 'js/parciales.js';
-const CATS = ['A', 'B', 'C', 'F'];
-const TORNEOS = ['clausura', 'apertura', 'challenger', 'playoffs']; // challenger: Copa Challenger (fecha = número de partido, P34 → 34)
+const CATS = ['A', 'B', 'C', 'F', 'P']; // P: promoción entre categorías
+const TORNEOS = ['clausura', 'apertura', 'challenger', 'playoffs', 'promocion']; // challenger: Copa Challenger (fecha = número de partido, P34 → 34)
 
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 const hash = s => crypto.createHash('sha256').update(String(s)).digest();
@@ -74,13 +74,14 @@ module.exports = async (req, res) => {
 
   const cat = CATS.includes(b.cat) ? b.cat : null;
   const torneo = TORNEOS.includes(b.torneo) ? b.torneo : null;
-  const tope = torneo === 'challenger' || torneo === 'playoffs' ? 99 : 30;
+  const tope = torneo === 'challenger' || torneo === 'playoffs' || torneo === 'promocion' ? 99 : 30;
   const fecha = Number.isInteger(b.fecha) && b.fecha >= 1 && b.fecha <= tope ? b.fecha : null;
   const local = texto(b.local, 60), visitante = texto(b.visitante, 60);
   if (!cat || !torneo || !fecha || !local || !visitante) return res.status(400).json({ ok: false, error: 'Datos del partido incompletos' });
   if (torneo === 'challenger' && cat !== 'A') return res.status(400).json({ ok: false, error: 'Datos del partido incompletos' });
+  if ((cat === 'P') !== (torneo === 'promocion')) return res.status(400).json({ ok: false, error: 'Datos del partido incompletos' });
   const clave = [cat, torneo, fecha, local, visitante].join('|');
-  const donde = torneo === 'challenger' ? `Challenger P${fecha}` : torneo === 'playoffs' ? `${cat} playoffs` : `${cat} F${fecha}`;
+  const donde = torneo === 'challenger' ? `Challenger P${fecha}` : torneo === 'promocion' ? `Promoción ${fecha}` : torneo === 'playoffs' ? `${cat} playoffs` : `${cat} F${fecha}`;
   const borrar = b.accion === 'borrar';
   let item = null;
   if (!borrar) {

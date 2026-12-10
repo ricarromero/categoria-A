@@ -21,6 +21,13 @@
       CC.resultados[k] = x;
       return;
     }
+    if (torneo === 'promocion') { // Promoción entre categorías: fecha = número de partido
+      const PR = window.LIGA_PROMOCION && window.LIGA_PROMOCION.partidos;
+      const q = PR && PR.find(x => String(x.n) === fecha && x.local === local && x.visitante === visitante);
+      if (!q || (q.golesL != null && !q.provisorio)) return;
+      q.golesL = r.golesL; q.golesV = r.golesV; q.provisorio = true;
+      return;
+    }
     if (torneo === 'playoffs') { // Playoffs del Clausura (cuartos, semis…): fecha = número de partido
       const PO = D && D.clausura && D.clausura.crucesOficiales && D.clausura.crucesOficiales.partidos;
       const q = PO && PO.find(x => String(x.n) === fecha && x.local === local && x.visitante === visitante);

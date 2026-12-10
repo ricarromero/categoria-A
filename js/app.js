@@ -284,6 +284,7 @@
             Total = Coeficiente Apertura + Coeficiente Clausura. El total del Apertura incluye los bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1). ${DATA.tablaAnualFuente ? DATA.tablaAnualFuente + '.' : ''}
           </div>
         </div>
+        ${promoBloque(CAT, CAT) ? `<div class="promo-anual">${promoBloque(CAT, CAT)}</div>` : ''}
       `;
 
       tableRowsHtml = DATA.tablaAnual.map(row => {
@@ -3387,6 +3388,46 @@
     return fechaActual((d && d.clausura && d.clausura.fechas) || []);
   }
 
+  // Promoción entre categorías (window.LIGA_PROMOCION): si empatan gana la categoría más alta
+  function promoGanador(x) {
+    const PROMO_ORD = { A: 0, B: 1, C: 2 };
+    if (x.golesL == null || x.golesV == null) return null;
+    if (x.golesL !== x.golesV) return x.golesL > x.golesV ? 'L' : 'V';
+    return PROMO_ORD[x.catL] < PROMO_ORD[x.catV] ? 'L' : 'V';
+  }
+  function promoBloque(filtroCat, linkCat) {
+    const PR = window.LIGA_PROMOCION;
+    const ps = ((PR && PR.partidos) || []).filter(x => !filtroCat || x.catL === filtroCat || x.catV === filtroCat);
+    if (!ps.length) return '';
+    const jug = x => x.golesL != null && x.golesV != null;
+    const ult = Math.max(...ps.map(x => Date.parse(x.fecha) || 0));
+    if (!filtroCat && ps.every(jug) && Date.now() - ult > 5 * 864e5) return '';
+    const minutos = h => { const m = /(\d+):(\d+)/.exec(h || ''); return m ? (+m[1]) * 60 + (+m[2]) : 9999; };
+    const crest = n => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
+    const tag = c => `<span class="promo-cat promo-cat-${c}">${c}</span>`;
+    const filas = ps.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || minutos(a.hora) - minutos(b.hora)).map(x => {
+      const g = promoGanador(x);
+      const det = g ? `${g === 'L' ? x.local : x.visitante} juega en la ${g === 'L' ? x.catL : x.catV} 2027${x.golesL === x.golesV ? ' (empate: ventaja de categoría)' : ''}` : '';
+      return `<a class="ini-match ${jug(x) ? 'jugado' : ''}" href="${urlCat(linkCat || x.catV, 'posiciones')}" title="${escapeHtml(det)}">
+          <span class="ini-time">${x.hora || ''}</span>
+          <span class="ini-team">${tag(x.catL)} ${escapeHtml(x.local)}${crest(x.local)}</span>
+          ${jug(x) ? `<span class="ini-score">${x.golesL}<i>-</i>${x.golesV}</span>` : '<span class="ini-vs">vs</span>'}
+          <span class="ini-team r">${crest(x.visitante)}${escapeHtml(x.visitante)} ${tag(x.catV)}</span>
+          ${jug(x) ? `<span class="ini-cancha ini-final">${x.provisorio ? 'Prov.' : 'Final'}</span>` : `<span class="ini-cancha">${escapeHtml((x.cancha || '').replace('Cancha de ', ''))}</span>`}
+        </a>${det ? `<div class="promo-res">↳ ${escapeHtml(det)}</div>` : ''}`;
+    }).join('');
+    const dias = [...new Set(ps.map(x => x.dia).filter(Boolean))];
+    return `<div class="ini-block ini-cat-PR">
+        <div class="ini-block-head">
+          <span class="ini-chip">⇅</span>
+          <b>Promoción entre categorías</b>
+          <span class="ini-dia">${escapeHtml(dias.join(' y ') || 'A confirmar')} · El Palomar</span>
+        </div>
+        ${filas}
+        <div class="ini-libre">${escapeHtml(PR.nota || '')}</div>
+      </div>`;
+  }
+
   function renderInicio() {
     const cont = $('#view-inicio');
     if (!cont) return;
@@ -3507,7 +3548,7 @@
       <div class="ini-grid">
         <section class="ini-col">
           <div class="ini-title"><h2>Próximos partidos</h2><span class="section-badge">Clausura 2026</span></div>
-          ${ccBloque}${bloques || '<div class="ini-empty">Todavía no hay próximos partidos cargados.</div>'}
+          ${ccBloque}${promoBloque()}${bloques || '<div class="ini-empty">Todavía no hay próximos partidos cargados.</div>'}
           <a class="ini-cc" href="${urlCat(CAT_DATOS.A ? 'A' : cats[0], 'challenger')}"><b>Copa Challenger</b><small>Ver el cuadro completo</small><em>→</em></a>
           ${(() => { const F = window.LIGA_FOTOS || {}; const al = F.albumes || []; if (!al.length) return ''; const fs = F.fotografos || {}; const ids = [...new Set(al.flatMap(x => x.fotografos))]; return `<a class="ini-ft" href="${urlCat(CAT_DATOS.A ? 'A' : cats[0], 'fotos')}"><span class="ini-ft-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="ini-ft-tx"><b>Ver fotos</b><small>${al.length} álbumes de los partidos</small></span><span class="ini-ft-av">${ids.map(id => fs[id] && fs[id].logo ? `<img src="${escapeHtml(fs[id].logo)}" alt="" loading="lazy">` : '').join('')}</span><em>→</em></a>`; })()}
         </section>
