@@ -3353,7 +3353,7 @@ const LIGA_DATA = {
       "P33": { "a": 2, "b": 0 }
     }
   },
-  "tablaAnualFuente": "Actualizada tras la Fecha 7 del Clausura con el criterio oficial de la Liga (puntos divididos en partidos jugados; la fecha libre no cuenta)",
+  "tablaAnualFuente": "Actualizada tras la Fecha 7 del Clausura con el criterio oficial de la Liga (puntos divididos en partidos jugados; la fecha libre no cuenta). Incluye los bonus por mérito del Clausura",
   "tablaAnual": [
     {
       "pos": 1,
@@ -3363,8 +3363,10 @@ const LIGA_DATA = {
       "totalAp": 13,
       "coefAp": 1.63,
       "ptsCl": 15,
-      "coefCl": 2.5,
-      "total": 4.13
+      "bonusCl": 3,
+      "totalCl": 18,
+      "coefCl": 3.0,
+      "total": 4.63
     },
     {
       "pos": 2,
@@ -3374,6 +3376,8 @@ const LIGA_DATA = {
       "totalAp": 18,
       "coefAp": 2.25,
       "ptsCl": 13,
+      "bonusCl": 0,
+      "totalCl": 13,
       "coefCl": 1.86,
       "total": 4.11
     },
@@ -3385,8 +3389,10 @@ const LIGA_DATA = {
       "totalAp": 8,
       "coefAp": 1,
       "ptsCl": 18,
-      "coefCl": 2.57,
-      "total": 3.57
+      "bonusCl": 2,
+      "totalCl": 20,
+      "coefCl": 2.86,
+      "total": 3.86
     },
     {
       "pos": 4,
@@ -3396,6 +3402,8 @@ const LIGA_DATA = {
       "totalAp": 10,
       "coefAp": 1.25,
       "ptsCl": 16,
+      "bonusCl": 0,
+      "totalCl": 16,
       "coefCl": 2.29,
       "total": 3.54
     },
@@ -3407,6 +3415,8 @@ const LIGA_DATA = {
       "totalAp": 15,
       "coefAp": 1.88,
       "ptsCl": 7,
+      "bonusCl": 0,
+      "totalCl": 7,
       "coefCl": 1.17,
       "total": 3.05
     },
@@ -3418,6 +3428,8 @@ const LIGA_DATA = {
       "totalAp": 14,
       "coefAp": 1.75,
       "ptsCl": 8,
+      "bonusCl": 0,
+      "totalCl": 8,
       "coefCl": 1.14,
       "total": 2.89
     },
@@ -3429,6 +3441,8 @@ const LIGA_DATA = {
       "totalAp": 11,
       "coefAp": 1.38,
       "ptsCl": 9,
+      "bonusCl": 0,
+      "totalCl": 9,
       "coefCl": 1.5,
       "total": 2.88
     },
@@ -3440,6 +3454,8 @@ const LIGA_DATA = {
       "totalAp": 17,
       "coefAp": 2.13,
       "ptsCl": 5,
+      "bonusCl": 0,
+      "totalCl": 5,
       "coefCl": 0.71,
       "total": 2.84
     },
@@ -3451,30 +3467,36 @@ const LIGA_DATA = {
       "totalAp": 6,
       "coefAp": 0.75,
       "ptsCl": 12,
-      "coefCl": 2,
+      "bonusCl": 0,
+      "totalCl": 12,
+      "coefCl": 2.0,
       "total": 2.75
     },
     {
       "pos": 10,
-      "equipo": "Eclipse",
-      "ptsAp": 9,
-      "bonus": 0,
-      "totalAp": 9,
-      "coefAp": 1.13,
-      "ptsCl": 7,
-      "coefCl": 1.17,
-      "total": 2.3
-    },
-    {
-      "pos": 11,
       "equipo": "Nottingham",
       "ptsAp": 9,
       "bonus": 0,
       "totalAp": 9,
       "coefAp": 1.13,
       "ptsCl": 8,
-      "coefCl": 1.14,
-      "total": 2.27
+      "bonusCl": 1,
+      "totalCl": 9,
+      "coefCl": 1.29,
+      "total": 2.42
+    },
+    {
+      "pos": 11,
+      "equipo": "Eclipse",
+      "ptsAp": 9,
+      "bonus": 0,
+      "totalAp": 9,
+      "coefAp": 1.13,
+      "ptsCl": 7,
+      "bonusCl": 0,
+      "totalCl": 7,
+      "coefCl": 1.17,
+      "total": 2.3
     },
     {
       "pos": 12,
@@ -3484,6 +3506,8 @@ const LIGA_DATA = {
       "totalAp": 12,
       "coefAp": 1.5,
       "ptsCl": 4,
+      "bonusCl": 0,
+      "totalCl": 4,
       "coefCl": 0.67,
       "total": 2.17
     },
@@ -3495,7 +3519,9 @@ const LIGA_DATA = {
       "totalAp": 7,
       "coefAp": 0.88,
       "ptsCl": 7,
-      "coefCl": 1,
+      "bonusCl": 0,
+      "totalCl": 7,
+      "coefCl": 1.0,
       "total": 1.88
     },
     {
@@ -3506,6 +3532,8 @@ const LIGA_DATA = {
       "totalAp": 10,
       "coefAp": 1.25,
       "ptsCl": 3,
+      "bonusCl": 0,
+      "totalCl": 3,
       "coefCl": 0.43,
       "total": 1.68
     },
@@ -3517,6 +3545,8 @@ const LIGA_DATA = {
       "totalAp": 11,
       "coefAp": 1.38,
       "ptsCl": -1,
+      "bonusCl": 0,
+      "totalCl": -1,
       "coefCl": -0.17,
       "total": 1.21
     }

@@ -281,7 +281,7 @@
         <div class="banner-alert">
           <div>
             <b>Tabla Anual 2026 — ${catNombre(CAT)}</b>
-            Total = Coeficiente Apertura + Coeficiente Clausura. El total del Apertura incluye los bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1). ${DATA.tablaAnualFuente ? DATA.tablaAnualFuente + '.' : ''}
+            Total = Coeficiente Apertura + Coeficiente Clausura. Cada torneo suma sus bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1) antes de calcular el coeficiente. ${DATA.tablaAnualFuente ? DATA.tablaAnualFuente + '.' : ''}
           </div>
         </div>
         ${promoBloque(CAT, CAT) ? `<div class="promo-anual">${promoBloque(CAT, CAT)}</div>` : ''}
@@ -289,7 +289,8 @@
 
       tableRowsHtml = DATA.tablaAnual.map(row => {
         const team = getTeam(row.equipo);
-        const bonusTag = row.bonus > 0 ? `<span class="badge-bonus-pts">+${row.bonus} bonus</span>` : "";
+        const bTot = (row.bonus || 0) + (row.bonusCl || 0);
+        const bonusTag = bTot > 0 ? `<span class="badge-bonus-pts">+${bTot} bonus</span>` : "";
 
         return `
           <tr>
@@ -306,6 +307,8 @@
             <td style="font-weight:700;">${row.totalAp}</td>
             <td>${fmt2(row.coefAp)}</td>
             <td>${row.ptsCl}</td>
+            <td>${row.bonusCl || 0}</td>
+            <td style="font-weight:700;">${row.totalCl != null ? row.totalCl : row.ptsCl}</td>
             <td>${fmt2(row.coefCl)}</td>
             <td class="col-highlight">${fmt2(row.total)}</td>
           </tr>
@@ -314,9 +317,9 @@
 
       legendHtml = `
         <div class="table-legend">
-          <div class="legend-item"><b>Pts AP</b>: puntos de fase clasificatoria del Apertura · <b>Total AP</b>: Pts AP + bonus</div>
+          <div class="legend-item"><b>Pts AP / Pts CL</b>: puntos de fase clasificatoria · <b>Total AP / Total CL</b>: puntos + bonus</div>
           <div class="legend-item"><b>Coef.</b>: coeficiente de rendimiento de cada torneo · <b>Pts CL</b>: puntos del Clausura</div>
-          <div class="legend-item"><span class="badge-bonus-pts" style="display:inline-block;">+X bonus</span> Puntos otorgados por mérito en el Apertura</div>
+          <div class="legend-item"><span class="badge-bonus-pts" style="display:inline-block;">+X bonus</span> Puntos otorgados por mérito (Apertura + Clausura)</div>
         </div>
       `;
     } else {
@@ -433,6 +436,8 @@
               <th title="Total Apertura">Total AP</th>
               <th title="Coeficiente Apertura">Coef. AP</th>
               <th title="Puntos fase clasificatoria Clausura">Pts CL</th>
+              <th title="Bonus Clausura">Bonus</th>
+              <th title="Total Clausura">Total CL</th>
               <th title="Coeficiente Clausura">Coef. CL</th>
               <th class="col-highlight">Total</th>` : `
               <th>PJ</th>
