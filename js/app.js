@@ -2181,7 +2181,7 @@
     if (!state.fotosRonda || !rondas.includes(state.fotosRonda)) state.fotosRonda = rondas[0];
     const lista = albumes.filter(x => ftRonda(x.p.codigo) === state.fotosRonda);
     const ids = [...new Set(albumes.flatMap(x => x.a.fotografos))];
-    const crest = n => `<img loading="lazy" decoding="async" class="ft-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
+    const crest = n => / o /.test(n) ? n.split(' o ').map(m => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(m) || genericCrestUri(m)}" alt="">`).join('') : `<img loading="lazy" decoding="async" class="ft-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
     const card = ({ a, p }) => {
       const jugado = p.golesL != null;
       const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
@@ -3408,7 +3408,7 @@
     const ult = Math.max(...ps.map(x => Date.parse(x.fecha) || 0));
     if (!filtroCat && ps.every(jug) && Date.now() - ult > 5 * 864e5) return '';
     const minutos = h => { const m = /(\d+):(\d+)/.exec(h || ''); return m ? (+m[1]) * 60 + (+m[2]) : 9999; };
-    const crest = n => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
+    const crest = n => / o /.test(n) ? n.split(' o ').map(m => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(m) || genericCrestUri(m)}" alt="">`).join('') : `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
     const tag = c => `<span class="promo-cat promo-cat-${c}">${c}</span>`;
     const filas = ps.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || minutos(a.hora) - minutos(b.hora)).map(x => {
       const g = promoGanador(x);
@@ -3419,7 +3419,7 @@
           ${jug(x) ? `<span class="ini-score">${x.golesL}<i>-</i>${x.golesV}</span>` : '<span class="ini-vs">vs</span>'}
           <span class="ini-team r">${crest(x.visitante)}${escapeHtml(x.visitante)} ${tag(x.catV)}</span>
           ${jug(x) ? `<span class="ini-cancha ini-final">${x.provisorio ? 'Prov.' : 'Final'}</span>` : `<span class="ini-cancha">${escapeHtml((x.cancha || '').replace('Cancha de ', ''))}</span>`}
-        </a>${det ? `<div class="promo-res">↳ ${escapeHtml(det)}</div>` : ''}`;
+        </a>${det ? `<div class="promo-res">↳ ${escapeHtml(det)}</div>` : x.definir ? `<div class="promo-res">↳ ${escapeHtml(x.definir)}</div>` : ''}`;
     }).join('');
     const dias = [...new Set(ps.map(x => x.dia).filter(Boolean))];
     return `<div class="ini-block ini-cat-PR">
@@ -3491,7 +3491,7 @@
       const ronda = m => m.r === 5 ? 'Final' : m.kids && m.kids.every(k => k.r === 3) ? 'Semifinal' : ['Previa', '16avos', 'Octavos', 'Cuartos', 'Semifinal'][m.r] || 'Copa';
       const rondas = [...new Set(sel.map(ronda))];
       const dias = [...new Set(sel.map(m => ccFecha(m.date, true)))];
-      const crest = n => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
+      const crest = n => / o /.test(n) ? n.split(' o ').map(m => `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(m) || genericCrestUri(m)}" alt="">`).join('') : `<img loading="lazy" decoding="async" class="ini-crest" src="${escudoGlobal(n) || genericCrestUri(n)}" alt="">`;
       const filas = sel.map(m => {
         const r = m.res && m.res.a != null ? m.res : null;
         const pen = r && r.a === r.b && r.pa != null;
