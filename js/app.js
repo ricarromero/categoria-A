@@ -277,11 +277,12 @@
     if (state.posTorneo === 'anual') {
       // TABLA ANUAL 2026 — formato de la tabla enviada por la Liga
       const fmt2 = n => Number(n).toFixed(2).replace('.', ',');
+      const PTS = DATA.tablaAnualModo === 'puntos';
       noticeHtml = `
         <div class="banner-alert">
           <div>
             <b>Tabla Anual 2026 — ${catNombre(CAT)}</b>
-            Total = Coeficiente Apertura + Coeficiente Clausura. Cada torneo suma sus bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1) antes de calcular el coeficiente. ${DATA.tablaAnualFuente ? DATA.tablaAnualFuente + '.' : ''}
+            ${PTS ? 'Total = puntos de Apertura + puntos de Clausura, más los bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1).' : `Total = Coeficiente Apertura + Coeficiente Clausura. Cada torneo suma sus bonus por mérito (Campeón +3, Subcampeón +2, 3° puesto +1, Campeón Copa de Plata +1) antes de calcular el coeficiente.`} ${DATA.tablaAnualFuente ? DATA.tablaAnualFuente + '.' : ''}
           </div>
         </div>
         ${promoBloque(CAT, CAT) ? `<div class="promo-anual">${promoBloque(CAT, CAT)}</div>` : ''}
@@ -305,12 +306,12 @@
             <td>${row.ptsAp}</td>
             <td>${row.bonus}</td>
             <td style="font-weight:700;">${row.totalAp}</td>
-            <td>${fmt2(row.coefAp)}</td>
+            ${PTS ? '' : `<td>${fmt2(row.coefAp)}</td>`}
             <td>${row.ptsCl}</td>
             <td>${row.bonusCl || 0}</td>
             <td style="font-weight:700;">${row.totalCl != null ? row.totalCl : row.ptsCl}</td>
-            <td>${fmt2(row.coefCl)}</td>
-            <td class="col-highlight">${fmt2(row.total)}</td>
+            ${PTS ? '' : `<td>${fmt2(row.coefCl)}</td>`}
+            <td class="col-highlight">${PTS ? row.total : fmt2(row.total)}</td>
           </tr>
         `;
       }).join('');
@@ -318,7 +319,7 @@
       legendHtml = `
         <div class="table-legend">
           <div class="legend-item"><b>Pts AP / Pts CL</b>: puntos de fase clasificatoria · <b>Total AP / Total CL</b>: puntos + bonus</div>
-          <div class="legend-item"><b>Coef.</b>: coeficiente de rendimiento de cada torneo · <b>Pts CL</b>: puntos del Clausura</div>
+          ${PTS ? '' : '<div class="legend-item"><b>Coef.</b>: coeficiente de rendimiento de cada torneo</div>'}
           <div class="legend-item"><span class="badge-bonus-pts" style="display:inline-block;">+X bonus</span> Puntos otorgados por mérito (Apertura + Clausura)</div>
         </div>
       `;
@@ -434,11 +435,11 @@
               <th title="Puntos fase clasificatoria Apertura">Pts AP</th>
               <th title="Bonus Apertura">Bonus</th>
               <th title="Total Apertura">Total AP</th>
-              <th title="Coeficiente Apertura">Coef. AP</th>
+              ${DATA.tablaAnualModo === 'puntos' ? '' : '<th title="Coeficiente Apertura">Coef. AP</th>'}
               <th title="Puntos fase clasificatoria Clausura">Pts CL</th>
               <th title="Bonus Clausura">Bonus</th>
               <th title="Total Clausura">Total CL</th>
-              <th title="Coeficiente Clausura">Coef. CL</th>
+              ${DATA.tablaAnualModo === 'puntos' ? '' : '<th title="Coeficiente Clausura">Coef. CL</th>'}
               <th class="col-highlight">Total</th>` : `
               <th>PJ</th>
               <th>G</th>

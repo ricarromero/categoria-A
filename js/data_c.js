@@ -1611,7 +1611,8 @@
       "estado": "Provisoria"
     }
   ],
-  "tablaAnualFuente": "Actualizada tras la Fecha 9 del Clausura con el criterio oficial de la Liga (puntos divididos en partidos programados). Incluye los bonus por mérito del Clausura",
+  "tablaAnualModo": "puntos",
+  "tablaAnualFuente": "Tabla oficial de la Liga",
   "tablaAnual": [
     {
       "pos": 1,
@@ -1619,12 +1620,10 @@
       "ptsAp": 16,
       "bonus": 2,
       "totalAp": 18,
-      "coefAp": 3.0,
       "ptsCl": 17,
       "bonusCl": 3,
       "totalCl": 20,
-      "coefCl": 2.22,
-      "total": 5.22
+      "total": 38
     },
     {
       "pos": 2,
@@ -1632,12 +1631,10 @@
       "ptsAp": 11,
       "bonus": 1,
       "totalAp": 12,
-      "coefAp": 2.0,
       "ptsCl": 10,
       "bonusCl": 0,
       "totalCl": 10,
-      "coefCl": 1.11,
-      "total": 3.11
+      "total": 22
     },
     {
       "pos": 3,
@@ -1645,103 +1642,87 @@
       "ptsAp": 9,
       "bonus": 3,
       "totalAp": 12,
-      "coefAp": 2.0,
       "ptsCl": 8,
       "bonusCl": 1,
       "totalCl": 9,
-      "coefCl": 1.0,
-      "total": 3.0
+      "total": 21
     },
     {
       "pos": 4,
-      "equipo": "Bonus Track",
-      "ptsAp": 7,
-      "bonus": 1,
-      "totalAp": 8,
-      "coefAp": 1.33,
-      "ptsCl": 12,
-      "bonusCl": 0,
-      "totalCl": 12,
-      "coefCl": 1.33,
-      "total": 2.66
-    },
-    {
-      "pos": 5,
       "equipo": "Newcauce",
       "ptsAp": 0,
       "bonus": 0,
       "totalAp": 0,
-      "coefAp": 0.0,
       "ptsCl": 19,
       "bonusCl": 2,
       "totalCl": 21,
-      "coefCl": 2.33,
-      "total": 2.33
+      "total": 21
+    },
+    {
+      "pos": 5,
+      "equipo": "Bonus Track",
+      "ptsAp": 7,
+      "bonus": 1,
+      "totalAp": 8,
+      "ptsCl": 12,
+      "bonusCl": 0,
+      "totalCl": 12,
+      "total": 20
     },
     {
       "pos": 6,
-      "equipo": "Talleres",
-      "ptsAp": 5,
-      "bonus": 0,
-      "totalAp": 5,
-      "coefAp": 0.83,
-      "ptsCl": 10,
-      "bonusCl": 0,
-      "totalCl": 10,
-      "coefCl": 1.11,
-      "total": 1.94
-    },
-    {
-      "pos": 7,
       "equipo": "Don Bosco",
       "ptsAp": 0,
       "bonus": 0,
       "totalAp": 0,
-      "coefAp": 0.0,
       "ptsCl": 15,
       "bonusCl": 0,
       "totalCl": 15,
-      "coefCl": 1.67,
-      "total": 1.67
+      "total": 15
+    },
+    {
+      "pos": 7,
+      "equipo": "Talleres",
+      "ptsAp": 5,
+      "bonus": 0,
+      "totalAp": 5,
+      "ptsCl": 10,
+      "bonusCl": 0,
+      "totalCl": 10,
+      "total": 15
     },
     {
       "pos": 8,
-      "equipo": "Defensa e Injusticia",
-      "ptsAp": 8,
-      "bonus": 0,
-      "totalAp": 8,
-      "coefAp": 1.33,
-      "ptsCl": 3,
-      "bonusCl": 0,
-      "totalCl": 3,
-      "coefCl": 0.33,
-      "total": 1.66
-    },
-    {
-      "pos": 9,
       "equipo": "Flandria FC",
       "ptsAp": 0,
       "bonus": 0,
       "totalAp": 0,
-      "coefAp": 0.0,
       "ptsCl": 14,
-      "bonusCl": 0,
-      "totalCl": 14,
-      "coefCl": 1.56,
-      "total": 1.56
+      "bonusCl": 1,
+      "totalCl": 15,
+      "total": 15
     },
     {
-      "pos": 10,
+      "pos": 9,
       "equipo": "Nacional",
       "ptsAp": 1,
       "bonus": 0,
       "totalAp": 1,
-      "coefAp": 0.17,
       "ptsCl": 11,
       "bonusCl": 0,
       "totalCl": 11,
-      "coefCl": 1.22,
-      "total": 1.39
+      "total": 12
+    },
+    {
+      "pos": 10,
+      "equipo": "Defensa e Injusticia",
+      "ptsAp": 8,
+      "bonus": 0,
+      "totalAp": 8,
+      "ptsCl": 3,
+      "bonusCl": 0,
+      "totalCl": 3,
+      "total": 11
     }
   ]
 };
