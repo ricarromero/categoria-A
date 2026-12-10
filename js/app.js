@@ -718,26 +718,42 @@
     const cfg = FMT.clausura;
     if (cfg.semis) {
       const tbd0 = txt => bkTeamHtml(null, { placeholder: txt });
-      const cr = (codigo, a, b) => `<div class="bk-match"><div class="bk-code"><span>${codigo}</span><span>${a}° vs ${b}°</span></div>${bkTeamHtml(at(a), { seed: a + '°' })}${bkTeamHtml(at(b), { seed: b + '°' })}</div>`;
+      const OF = DATA.clausura.crucesOficiales;
+      const OP = (OF && OF.partidos) || [];
+      const pO = cod => OP.find(x => x.codigo === cod);
+      const jug = x => x && x.golesL != null && x.golesV != null;
+      const gan = cod => { const x = pO(cod); if (!jug(x)) return null; if (x.ganador) return x.ganador;
+        if (x.golesL !== x.golesV) return x.golesL > x.golesV ? x.local : x.visitante;
+        if (x.penalesL != null && x.penalesL !== x.penalesV) return x.penalesL > x.penalesV ? x.local : x.visitante; return null; };
+      const det = x => [x.dia ? x.dia.replace('Jueves', 'Jue').replace('Viernes', 'Vie') : '', x.hora, (x.cancha || '').replace('Cancha de ', '')].filter(Boolean).join(' · ');
+      const ofi = (codigo, lbl, extra = '') => { const x = pO(codigo); const ok = jug(x), g = ok ? gan(codigo) : null;
+        const sc = t => ok ? (x.local === t ? x.golesL : x.golesV) : undefined;
+        const pe = t => ok && x.penalesL != null ? (x.local === t ? x.penalesL : x.penalesV) : undefined;
+        const tm = t => bkTeamHtml(t, { score: sc(t), pen: pe(t), win: g === t, lose: g && g !== t });
+        return `<div class="bk-match ${extra}"><div class="bk-code"><span>${lbl || codigo}</span><span>${ok ? (x.penalesL != null ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : (det(x) || 'A jugar')}</span></div>${tm(x.local)}${tm(x.visitante)}</div>`; };
+      const gOr = (cod, txt) => { const w = gan(cod); return w ? bkTeamHtml(w) : tbd0(txt); };
+      const cr = (codigo, a, b) => pO(codigo) ? ofi(codigo) : `<div class="bk-match"><div class="bk-code"><span>${codigo}</span><span>${a}° vs ${b}°</span></div>${bkTeamHtml(at(a), { seed: a + '°' })}${bkTeamHtml(at(b), { seed: b + '°' })}</div>`;
       const pd = (codigo, x, y, extra = '') => `<div class="bk-match ${extra}"><div class="bk-code"><span>${codigo}</span><span>A jugar</span></div>${x}${y}</div>`;
       const [m1, m2] = cfg.semis; const [p1] = cfg.plata;
+      const tag = OF ? 'Clausura 2026 · Confirmado' : 'Clausura 2026 · Si terminara hoy';
+      const plata5 = (OF && OF.directos && OF.directos.FP) || at(cfg.plata5);
       return `
       <div class="bracket-wrap">
         <div class="bracket-note" style="margin:0 0 14px; padding:10px 14px; background:#FDF2F8; border:1px solid #FBCFE8; border-radius:8px; color:#9D174D;">
-          <b>Proyección con la tabla tras la Fecha ${DATA.clausura.ultimaFechaDisputada}.</b> No son cruces confirmados: cambian con cada fecha.
+          ${OF ? `<b>Cruces confirmados por la Liga</b> en el programa de partidos. ${OF.nota || ''}` : `<b>Proyección con la tabla tras la Fecha ${DATA.clausura.ultimaFechaDisputada}.</b> No son cruces confirmados: cambian con cada fecha.`}
         </div>
         <div class="bracket-block">
-          <div class="bracket-title"><h3>Fase Campeonato</h3><span class="bracket-tag proy">Clausura 2026 · Si terminara hoy</span></div>
+          <div class="bracket-title"><h3>Fase Campeonato</h3><span class="bracket-tag proy">${tag}</span></div>
           <div class="bracket-scroll"><div class="bracket">
             <div class="bracket-col"><div class="bracket-col-title">Semifinales</div><div class="bk-stack">${cr('SF1', m1[0], m1[1])}${cr('SF2', m2[0], m2[1])}</div></div>
-            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pd('Gran final', tbd0('Ganador SF1'), tbd0('Ganador SF2'), 'final')}<div class="bk-champion">★ Campeón Clausura 2026</div></div></div>
+            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pO('F') ? ofi('F', 'Gran final', 'final') : pd('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}<div class="bk-champion">★ ${gan('F') ? 'Campeón Clausura 2026: ' + gan('F') : 'Campeón Clausura 2026'}</div></div></div>
           </div></div>
         </div>
         <div class="bracket-block">
-          <div class="bracket-title"><h3>Copa de Plata</h3><span class="bracket-tag proy">Clausura 2026 · Si terminara hoy</span></div>
+          <div class="bracket-title"><h3>Copa de Plata</h3><span class="bracket-tag proy">${tag}</span></div>
           <div class="bracket-scroll"><div class="bracket">
-            <div class="bracket-col"><div class="bracket-col-title">Semifinal</div><div class="bk-stack">${cr('SP', p1[0], p1[1])}</div></div>
-            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pd('Final', bkTeamHtml(at(cfg.plata5), { seed: cfg.plata5 + '°' }), tbd0('Ganador SP'), 'final plata')}<div class="bk-champion plata">★ Campeón Copa de Plata</div></div></div>
+            <div class="bracket-col"><div class="bracket-col-title">Semifinal</div><div class="bk-stack">${pO('SP1') ? ofi('SP1') : cr('SP', p1[0], p1[1])}</div></div>
+            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pO('FP') ? ofi('FP', 'Final', 'final plata') : pd('Final', bkTeamHtml(plata5, { seed: cfg.plata5 + '°' }), gOr('SP1', 'Ganador SP'), 'final plata')}<div class="bk-champion plata">★ ${gan('FP') ? 'Campeón Copa de Plata: ' + gan('FP') : 'Campeón Copa de Plata'}</div></div></div>
           </div></div>
         </div>
         <div class="bracket-note">Cruces según la Forma de Disputa del Clausura de la Liga Femenina: semifinales 1° vs 4° y 2° vs 3°; Copa de Plata 6° vs 7° y el ganador juega la final con el 5°.</div>
@@ -3410,7 +3426,7 @@
           ${filas}
           ${libres.length ? `<div class="ini-libre">Libre: ${libres.map(escapeHtml).join(', ')}</div>` : ''}
         </div>`;
-    }).join('');
+    }).map((h, k) => ({ h, k, pend: /ini-vs/.test(h) })).sort((x, y) => (y.pend - x.pend) || (x.k - y.k)).map(x => x.h).join('');
 
     // Copa Challenger: próximo partido (y los jugados en esos días), siempre primero
     const ccBloque = (() => {

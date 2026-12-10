@@ -1,7 +1,7 @@
 /**
  * LIGA FEMENINA 2026 — versión de prueba
  * Apertura: informes de las 10 fechas + posiciones finales de la fase campeonato.
- * Clausura: informes oficiales de las fechas 1 a 6.
+ * Clausura: informes oficiales de las fechas 1 a 7 y programa de semifinales.
  */
 (function () {
   'use strict';
@@ -668,7 +668,7 @@
   },
   "clausura": {
     "enCurso": true,
-    "ultimaFechaDisputada": 6,
+    "ultimaFechaDisputada": 7,
     "fechas": [
       {
         "numero": 1,
@@ -988,15 +988,15 @@
       {
         "numero": 7,
         "nombre": "Fecha 7",
-        "disputada": false,
+        "disputada": true,
         "partidos": [
           {
             "zona": "Zona única",
             "local": "Inter",
             "visitante": "Constructoras",
-            "golesL": null,
-            "golesV": null,
-            "estado": "pendiente",
+            "golesL": 0,
+            "golesV": 0,
+            "estado": "finalizado",
             "nota": "",
             "dia": "Jueves 03/12",
             "hora": "21:00",
@@ -1006,9 +1006,9 @@
             "zona": "Zona única",
             "local": "Deportes",
             "visitante": "Tercer Tiempo",
-            "golesL": null,
-            "golesV": null,
-            "estado": "pendiente",
+            "golesL": 3,
+            "golesV": 2,
+            "estado": "finalizado",
             "nota": "",
             "dia": "Jueves 03/12",
             "hora": "22:00",
@@ -1018,9 +1018,9 @@
             "zona": "Zona única",
             "local": "Deportivo VAR",
             "visitante": "Galana",
-            "golesL": null,
-            "golesV": null,
-            "estado": "pendiente",
+            "golesL": 4,
+            "golesV": 1,
+            "estado": "finalizado",
             "nota": "",
             "hora": "23:10",
             "cancha": "Cancha de Sintético",
@@ -1043,79 +1043,80 @@
       "zonaA": [
         {
           "equipo": "Inter",
-          "pj": 5,
+          "pj": 6,
           "pg": 5,
-          "pe": 0,
+          "pe": 1,
           "pp": 0,
           "gf": 20,
           "gc": 5,
           "dg": 15,
-          "pts": 15,
+          "pts": 16,
           "zona": "A",
           "pos": 1
         },
         {
           "equipo": "Tercer Tiempo",
-          "pj": 5,
+          "pj": 6,
           "pg": 4,
           "pe": 0,
-          "pp": 1,
-          "gf": 26,
-          "gc": 11,
-          "dg": 15,
+          "pp": 2,
+          "gf": 28,
+          "gc": 14,
+          "dg": 14,
           "pts": 12,
           "zona": "A",
           "pos": 2
         },
         {
-          "equipo": "Galana",
-          "pj": 5,
+          "equipo": "Deportivo VAR",
+          "pj": 6,
           "pg": 3,
-          "pe": 0,
+          "pe": 1,
           "pp": 2,
-          "gf": 21,
-          "gc": 11,
-          "dg": 10,
-          "pts": 9,
+          "gf": 16,
+          "gc": 13,
+          "dg": 3,
+          "pts": 10,
           "zona": "A",
           "pos": 3
         },
         {
+          "equipo": "Galana",
+          "pj": 6,
+          "pg": 3,
+          "pe": 0,
+          "pp": 3,
+          "gf": 22,
+          "gc": 15,
+          "dg": 7,
+          "pts": 8,
+          "zona": "A",
+          "pos": 4,
+          "sancion": -1
+        },
+        {
           "equipo": "Constructoras",
-          "pj": 5,
+          "pj": 6,
           "pg": 2,
-          "pe": 1,
+          "pe": 2,
           "pp": 2,
           "gf": 13,
           "gc": 13,
           "dg": 0,
-          "pts": 7,
-          "zona": "A",
-          "pos": 4
-        },
-        {
-          "equipo": "Deportivo VAR",
-          "pj": 5,
-          "pg": 2,
-          "pe": 1,
-          "pp": 2,
-          "gf": 12,
-          "gc": 12,
-          "dg": 0,
-          "pts": 7,
+          "pts": 8,
           "zona": "A",
           "pos": 5
         },
         {
           "equipo": "Deportes",
-          "pj": 5,
-          "pg": 1,
+          "pj": 6,
+          "pg": 2,
           "pe": 0,
           "pp": 4,
-          "gf": 7,
-          "gc": 17,
-          "dg": -10,
-          "pts": 3,
+          "gf": 10,
+          "gc": 19,
+          "dg": -9,
+          "pts": 6,
           "zona": "A",
           "pos": 6
         },
@@ -1140,7 +1141,7 @@
         "pos": 1,
         "jugador": "Velasquez, Anahi Zulema",
         "equipo": "Tercer Tiempo",
-        "goles": 11
+        "goles": 12
       },
       {
         "pos": 2,
@@ -1155,48 +1156,102 @@
         "goles": 5
       },
       {
-        "pos": 4,
+        "pos": 2,
+        "jugador": "Quispe, Grabriela America",
+        "equipo": "Tercer Tiempo",
+        "goles": 5
+      },
+      {
+        "pos": 5,
+        "jugador": "Sanchez, Roxana",
+        "equipo": "Galana",
+        "goles": 4
+      },
+      {
+        "pos": 5,
         "jugador": "Agilera, Soledad",
         "equipo": "Inter",
         "goles": 4
       },
       {
-        "pos": 4,
+        "pos": 5,
         "jugador": "Cruz, Dalmira Yanina",
         "equipo": "Tercer Tiempo",
         "goles": 4
       },
       {
-        "pos": 4,
-        "jugador": "Quispe, Grabriela America",
-        "equipo": "Tercer Tiempo",
-        "goles": 4
-      },
-      {
-        "pos": 7,
+        "pos": 8,
         "jugador": "Barcelo, Mariana",
         "equipo": "Constructoras",
         "goles": 3
       },
       {
-        "pos": 7,
+        "pos": 8,
         "jugador": "Noguera, Angelina",
         "equipo": "Constructoras",
         "goles": 3
       },
       {
-        "pos": 7,
+        "pos": 8,
         "jugador": "Quiroz, Alma",
         "equipo": "Constructoras",
         "goles": 3
-      },
-      {
-        "pos": 7,
-        "jugador": "Balmaceda, Carla",
-        "equipo": "Deportivo VAR",
-        "goles": 3
       }
-    ]
+    ],
+    "crucesOficiales": {
+      "informe": 7,
+      "nota": "Semifinales el jueves 10/12 en la cancha de sintético.",
+      "directos": {
+        "FP": "Constructoras"
+      },
+      "partidos": [
+        {
+          "dia": "Jueves 10/12",
+          "fecha": "2026-12-10",
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "codigo": "SP1",
+          "n": 11,
+          "copa": "Copa de Plata",
+          "ronda": "Semifinal",
+          "local": "Deportes",
+          "visitante": "Gladiadoras",
+          "hora": "21:00"
+        },
+        {
+          "dia": "Jueves 10/12",
+          "fecha": "2026-12-10",
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "codigo": "SF2",
+          "n": 2,
+          "copa": "Fase Campeonato",
+          "ronda": "Semifinales",
+          "local": "Deportivo VAR",
+          "visitante": "Tercer Tiempo",
+          "hora": "22:00"
+        },
+        {
+          "dia": "Jueves 10/12",
+          "fecha": "2026-12-10",
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "codigo": "SF1",
+          "n": 1,
+          "copa": "Fase Campeonato",
+          "ronda": "Semifinales",
+          "local": "Inter",
+          "visitante": "Galana",
+          "hora": "23:00"
+        }
+      ]
+    }
   },
   "sanciones": [
     {

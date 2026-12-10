@@ -236,18 +236,6 @@ window.LIGA_PARCIALES = {
    "por": "",
    "at": "2026-12-01T00:29:07.067Z"
   },
-  "F|clausura|7|Inter|Constructoras": {
-   "golesL": 0,
-   "golesV": 0,
-   "por": "",
-   "at": "2026-12-04T01:00:07.904Z"
-  },
-  "F|clausura|7|Deportes|Tercer Tiempo": {
-   "golesL": 3,
-   "golesV": 2,
-   "por": "",
-   "at": "2026-12-05T01:18:09.424Z"
-  },
   "A|playoffs|51|Otro Equipo|Constructores": {
    "golesL": 2,
    "golesV": 1,
@@ -285,12 +273,6 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-06T15:40:09.810Z"
-  },
-  "F|clausura|7|Deportivo VAR|Galana": {
-   "golesL": 4,
-   "golesV": 1,
-   "por": "",
-   "at": "2026-12-06T15:40:30.920Z"
   },
   "A|playoffs|52|Jägermeister|Minaster City": {
    "golesL": 2,
