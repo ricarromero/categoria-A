@@ -15,8 +15,8 @@ const LIGA_DATA = {
     "torneoActual": "Torneo Clausura 2026",
     "ultimaFechaDisputada": 7,
     "estado": "Clausura · Fase clasificatoria terminada",
-    "instagram": "https://www.instagram.com/ligauniversitaria.sj/",
-    "instagramHandle": "@ligauniversitaria.sj"
+    "instagram": "https://www.instagram.com/laligauniversitaria/",
+    "instagramHandle": "@laligauniversitaria"
   },
   "equipos": [
     {
