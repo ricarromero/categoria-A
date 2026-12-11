@@ -301,7 +301,15 @@ window.LIGA_PARCIALES = {
    "golesV": 2,
    "por": "",
    "at": "2026-12-11T16:35:55.557Z"
+  },
+  "F|playoffs|1|Inter|Galana": {
+   "golesL": 3,
+   "golesV": 3,
+   "por": "",
+   "at": "2026-12-11T16:40:37.483Z",
+   "penalesL": 4,
+   "penalesV": 5
   }
  },
- "actualizado": "2026-12-11T16:35:55.738Z"
+ "actualizado": "2026-12-11T16:40:37.669Z"
 };
