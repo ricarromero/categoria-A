@@ -295,7 +295,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-06T20:42:02.000Z"
+  },
+  "F|playoffs|2|Deportivo VAR|Tercer Tiempo": {
+   "golesL": 0,
+   "golesV": 2,
+   "por": "",
+   "at": "2026-12-11T16:35:55.557Z"
   }
  },
- "actualizado": "2026-12-06T20:42:02.000Z"
+ "actualizado": "2026-12-11T16:35:55.738Z"
 };
