@@ -1,0 +1,39 @@
+/* Historia de cada equipo en la liga (datos que mandan los propios equipos).
+   Clave: id del equipo (como en la URL #equipo=<id>).
+   tipo: 'oro' (campeón), 'plata' (Copa de Plata), 'cc' (Copa Challenger), 'asc' (ascenso), '' (otro hito) */
+window.LIGA_HISTORIAS = {
+  constructores: {
+    fundado: 2021,
+    desde: 2022,
+    categoriaInicial: 'B',
+    hitos: [
+      { anio: 2022, titulo: 'Campeón Copa de Plata', detalle: 'Categoría B', tipo: 'plata' },
+      { anio: 2022, titulo: 'Campeón del cuadrangular', detalle: 'Ascenso a la Categoría A', tipo: 'oro' },
+      { anio: 2024, titulo: 'Campeón Copa de Plata', detalle: 'Final contra Calise', tipo: 'plata' },
+      { anio: 2026, titulo: 'Campeón Copa Challenger', detalle: 'Final contra Mavericks', tipo: 'cc' }
+    ]
+  },
+  central: {
+    fundado: 2025,
+    desde: 2025,
+    categoriaInicial: 'C',
+    hitos: [
+      { anio: 2025, titulo: 'Ascenso a la Categoría B', detalle: 'En su primer año en la liga', tipo: 'asc' },
+      { anio: 2026, titulo: '1° de la Tabla Anual', detalle: 'Categoría B', tipo: 'oro' },
+      { anio: 2026, titulo: 'Ascenso a la Categoría A', detalle: 'Como primero de la Tabla Anual', tipo: 'asc' }
+    ]
+  },
+  de_zurda: {
+    fundado: 2015,
+    desde: 2015,
+    categoriaInicial: 'D',
+    hitos: [
+      { anio: 2015, titulo: 'Campeón de la Categoría D', detalle: 'En su primer año · Ascenso a la C', tipo: 'oro' },
+      { anio: 2016, titulo: 'Ascenso a la Categoría B', detalle: 'Por promoción', tipo: 'asc' },
+      { anio: 2017, titulo: 'Ascenso a la Categoría A', detalle: 'Por promoción', tipo: 'asc' },
+      { anio: 2023, titulo: 'Descenso a la Categoría B', detalle: 'Después de muchos años en la A', tipo: 'desc' },
+      { anio: 2024, titulo: 'Pasan a la Categoría C', detalle: 'Con la creación de la nueva categoría', tipo: 'desc' },
+      { anio: 2025, titulo: 'Vuelta a la Categoría B', detalle: 'Ascenso desde la C', tipo: 'asc' }
+    ]
+  }
+};
