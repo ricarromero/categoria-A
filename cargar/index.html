@@ -82,7 +82,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <script src="../js/data_c.js"></script>
 <script src="../js/data_f.js"></script>
 <script src="../js/data_bc.js"></script>
-<script src="../js/promocion.js"></script>
+<script src="../js/promocion.js?v=20261211_sinpromo"></script>
 <script src="../js/parciales.js"></script>
 <script src="../js/parciales_apply.js"></script>
 <script src="../js/cc_model.js"></script>
@@ -94,7 +94,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   const DATOS = { A: window.LIGA_DATA, B: window.LIGA_DATA_B, C: window.LIGA_DATA_C, F: window.LIGA_DATA_F };
   const COL = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: 'linear-gradient(135deg,#D1238C,#8B2FC9)', CC: 'linear-gradient(135deg,#C62828,#7A1630)', P: 'linear-gradient(135deg,#2F6CA8,#22814D,#D9770B)' };
   const NOM = { A: 'Categoría A', B: 'Categoría B', C: 'Categoría C', F: 'Liga Femenina', CC: 'Copa Challenger', P: 'Promoción' };
-  const TABS = ['A', 'B', 'C', 'F', 'CC'].concat(window.LIGA_PROMOCION ? ['P'] : []);
+  const TABS = ['A', 'B', 'C', 'F', 'CC'].concat(window.LIGA_PROMOCION && (window.LIGA_PROMOCION.partidos || []).length ? ['P'] : []);
   const RONDA = { 1: '16avos', 2: 'Octavos', 3: 'Cuartos', 4: 'Semifinal', 5: 'Final' };
   const PARC = Object.assign({}, (window.LIGA_PARCIALES && window.LIGA_PARCIALES.resultados) || {});
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };

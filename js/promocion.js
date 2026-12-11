@@ -7,9 +7,5 @@ window.LIGA_PROMOCION = {
   temporada: 2026,
   informe: 'Programa de promoción A · B · C',
   nota: 'En caso de empate tiene ventaja deportiva el equipo de mayor categoría.',
-  partidos: [
-    { n: 1, local: 'Newcauce', catL: 'C', visitante: 'Inter', catV: 'B', dia: 'Sábado 12/12', fecha: '2026-12-12', hora: '10:00', cancha: 'Cancha de Fútbol', golesL: null, golesV: null },
-    { n: 2, local: 'Cátedra FC', catL: 'C', visitante: 'Geología', catV: 'B', dia: 'Sábado 12/12', fecha: '2026-12-12', hora: '11:20', cancha: 'Cancha de Fútbol', golesL: null, golesV: null },
-    { n: 3, local: 'Al Costado o Necaxa', catL: 'B', definir: 'Día y horario a confirmar. Juega Necaxa si pierde la superfinal de la B ante Central; si Necaxa gana, juega Al Costado.', visitante: 'Celtic', catV: 'A', dia: '', fecha: '', hora: '', cancha: '', golesL: null, golesV: null }
-  ]
+  partidos: [] // Se vació hasta que la Liga confirme días, horarios y rivales
 };
