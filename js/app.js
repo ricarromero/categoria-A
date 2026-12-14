@@ -753,7 +753,7 @@
           <div class="bracket-title"><h3>Fase Campeonato</h3><span class="bracket-tag proy">${tag}</span></div>
           <div class="bracket-scroll"><div class="bracket">
             <div class="bracket-col"><div class="bracket-col-title">Semifinales</div><div class="bk-stack">${cr('SF1', m1[0], m1[1])}${cr('SF2', m2[0], m2[1])}</div></div>
-            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pO('F') ? ofi('F', 'Gran final', 'final') : pd('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}<div class="bk-champion">★ ${gan('F') ? 'Campeón Clausura 2026: ' + gan('F') : 'Campeón Clausura 2026'}</div></div></div>
+            <div class="bracket-col"><div class="bracket-col-title">Final</div><div class="bk-stack">${pO('F') ? ofi('F', 'Gran final', 'final') : pd('Gran final', gOr('SF1', 'Ganador SF1'), gOr('SF2', 'Ganador SF2'), 'final')}<div class="bk-champion">★ ${gan('F') ? 'Campeón Clausura 2026: ' + gan('F') : 'Campeón Clausura 2026'}</div>${pO('TP') ? `<div class="bracket-col-title" style="margin-top:14px;">3° puesto</div>${ofi('TP', '3° puesto', '')}` : ''}</div></div>
           </div></div>
         </div>
         <div class="bracket-block">

@@ -1200,7 +1200,7 @@
     ],
     "crucesOficiales": {
       "informe": 7,
-      "nota": "Semifinales el jueves 10/12 en la cancha de sintético.",
+      "nota": "Finales: jueves 17/12 la de Plata y viernes 18/12 el 3° puesto y la gran final, en la cancha de sintético.",
       "directos": {
         "FP": "Constructoras"
       },
@@ -1249,8 +1249,54 @@
           "local": "Inter",
           "visitante": "Galana",
           "hora": "23:00"
+        },
+        {
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "dia": "Jueves 17/12",
+          "fecha": "2026-12-17",
+          "codigo": "FP",
+          "n": 12,
+          "copa": "Copa de Plata",
+          "ronda": "Final",
+          "local": "Constructoras",
+          "visitante": "Deportes",
+          "hora": "23:20"
+        },
+        {
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "dia": "Viernes 18/12",
+          "fecha": "2026-12-18",
+          "codigo": "TP",
+          "n": 4,
+          "copa": "Fase Campeonato",
+          "ronda": "3° puesto",
+          "local": "Deportivo VAR",
+          "visitante": "Inter",
+          "hora": "21:00"
+        },
+        {
+          "cancha": "Cancha de Sintético",
+          "golesL": null,
+          "golesV": null,
+          "oficial": true,
+          "dia": "Viernes 18/12",
+          "fecha": "2026-12-18",
+          "codigo": "F",
+          "n": 3,
+          "copa": "Fase Campeonato",
+          "ronda": "Final",
+          "local": "Tercer Tiempo",
+          "visitante": "Galana",
+          "hora": "23:10"
         }
-      ]
+      ],
+      "programa": "Programa 3° puesto y finales"
     }
   },
   "sanciones": [
