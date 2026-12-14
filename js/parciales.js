@@ -309,7 +309,13 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-11T16:40:37.483Z",
    "penalesL": 4,
    "penalesV": 5
+  },
+  "F|playoffs|11|Deportes|Gladiadoras": {
+   "golesL": 1,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-14T23:58:18.091Z"
   }
  },
- "actualizado": "2026-12-11T16:40:37.669Z"
+ "actualizado": "2026-12-14T23:58:18.340Z"
 };
