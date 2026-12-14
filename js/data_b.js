@@ -135,7 +135,7 @@
       "id": "malvinas",
       "nombre": "Malvinas",
       "slug": "malvinas",
-      "escudo": "public/escudos/malvinas.png?v=4",
+      "escudo": "public/escudos/malvinas.png?v=5",
       "zonaApertura": "A",
       "zonaClausura": "A",
       "color": "#22814D",
