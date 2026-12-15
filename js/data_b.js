@@ -1974,7 +1974,7 @@
         {
           "codigo": "SUP",
           "n": 71,
-          "copa": "Superfinal Anual",
+          "copa": "Superfinal 2026",
           "ronda": "Superfinal",
           "local": "Necaxa",
           "visitante": "Central",

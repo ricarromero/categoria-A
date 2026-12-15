@@ -738,7 +738,7 @@
     const tm = t => bkTeamHtml(t, { score: sc(t), pen: pe(t), win: g === t, lose: g && g !== t });
     const det = [x.dia, x.hora, (x.cancha || '').replace('Cancha de ', '')].filter(Boolean).join(' · ');
     return `<div class="bracket-block sup-block">
-        <div class="bracket-title"><h3>Superfinal Anual</h3><span class="bracket-tag proy">Temporada 2026 · Confirmado</span></div>
+        <div class="bracket-title"><h3>Superfinal 2026</h3><span class="bracket-tag proy">Confirmado</span></div>
         <div class="sup-wrap"><div class="bk-match final"><div class="bk-code"><span>Superfinal</span><span>${ok ? (x.penalesL != null ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : escapeHtml(det || 'A jugar')}</span></div>${tm(x.local)}${tm(x.visitante)}</div>
         <div class="bk-champion">★ ${g ? 'Campeón Anual 2026: ' + escapeHtml(g) : 'Campeón Anual 2026'}</div>
         <div class="sup-nota">${quien ? quien + '. ' : ''}El ganador es el Campeón Anual 2026.</div></div>
@@ -2215,7 +2215,7 @@
       const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
       const fots = a.fotografos.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-fot">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('');
       return `<article class="ft-card">
-        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : p.codigo === 'SUP' ? 'Superfinal Anual' : 'Copa de Oro'}</span><span>${escapeHtml(ftEtapa(p))} · ${escapeHtml(ftFecha(p))}</span></div>
+        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : p.codigo === 'SUP' ? 'Superfinal 2026' : 'Copa de Oro'}</span><span>${escapeHtml(ftEtapa(p))} · ${escapeHtml(ftFecha(p))}</span></div>
         <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
         ${fots}
         ${a.url ? `<a class="ft-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Ver álbum y comprar fotos →</a>` : '<span class="ft-btn ft-btn-off">Álbum disponible muy pronto</span>'}
@@ -3413,7 +3413,7 @@
       const ps = sel.map(x => ({
         local: x.local, visitante: x.visitante, golesL: x.golesL, golesV: x.golesV, penalesL: x.penalesL, penalesV: x.penalesV,
         estado: jug(x) ? 'finalizado' : 'pendiente', ganadorPen: x.penalesL == null ? x.ganador : null, dia: x.dia, hora: x.hora,
-        cancha: (x.cancha || '') + (x.codigo === 'SUP' ? ' · Superfinal' : x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
+        cancha: (x.cancha || '') + (x.codigo === 'SUP' ? ' · Superfinal 2026' : x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
       const dias = [...new Set(ps.map(p => p.dia).filter(Boolean))];
       const rs = [...new Set(sel.map(x => x.ronda))];
       return { nombre: rs.length === 1 ? rs[0] : 'Playoffs', dia: dias.join(' y '), partidos: ps, playoffs: true };
