@@ -2540,7 +2540,7 @@ const LIGA_DATA = {
           "codigo": "SUP",
           "n": 71,
           "copa": "Superfinal 2026",
-          "ronda": "Superfinal",
+          "ronda": "Superfinal 2026",
           "local": "Otro Equipo",
           "visitante": "Jägermeister",
           "dia": "Sábado 19/12",

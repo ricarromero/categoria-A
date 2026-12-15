@@ -3412,8 +3412,8 @@
       if (!sel.length) sel = PO;
       const ps = sel.map(x => ({
         local: x.local, visitante: x.visitante, golesL: x.golesL, golesV: x.golesV, penalesL: x.penalesL, penalesV: x.penalesV,
-        estado: jug(x) ? 'finalizado' : 'pendiente', ganadorPen: x.penalesL == null ? x.ganador : null, dia: x.dia, hora: x.hora,
-        cancha: (x.cancha || '') + (x.codigo === 'SUP' ? ' · Superfinal 2026' : x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
+        estado: jug(x) ? 'finalizado' : 'pendiente', ganadorPen: x.penalesL == null ? x.ganador : null, dia: x.dia, fecha: x.fecha, hora: x.hora,
+        cancha: (x.cancha || '') + (x.codigo === 'SUP' ? '' : x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
       const dias = [...new Set(ps.map(p => p.dia).filter(Boolean))];
       const rs = [...new Set(sel.map(x => x.ronda))];
       return { nombre: rs.length === 1 ? rs[0] : 'Playoffs', dia: dias.join(' y '), partidos: ps, playoffs: true };
@@ -3473,7 +3473,7 @@
       const f = proximaFecha(d);
       if (!f) return '';
       const ordenDia = d => /s[áa]b/i.test(d || '') ? 0 : /dom/i.test(d || '') ? 1 : 2;
-      const ps = f.partidos.filter(p => p.estado === 'pendiente' || p.estado === 'finalizado').slice().sort((a, b) => ordenDia(a.dia) - ordenDia(b.dia) || minutos(a.hora) - minutos(b.hora) || (a.cancha || '').localeCompare(b.cancha || ''));
+      const ps = f.partidos.filter(p => p.estado === 'pendiente' || p.estado === 'finalizado').slice().sort((a, b) => (a.fecha && b.fecha ? a.fecha.localeCompare(b.fecha) : 0) || ordenDia(a.dia) - ordenDia(b.dia) || minutos(a.hora) - minutos(b.hora) || (a.cancha || '').localeCompare(b.cancha || ''));
       const variosDias = new Set(ps.map(p => p.dia).filter(Boolean)).size > 1;
       const libres = f.partidos.filter(p => p.estado === 'libre').map(p => p.local === 'Libre' ? p.visitante : p.local);
       const dia = f.dia || '';

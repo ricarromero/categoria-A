@@ -823,7 +823,7 @@
           "codigo": "SUP",
           "n": 71,
           "copa": "Superfinal 2026",
-          "ronda": "Superfinal",
+          "ronda": "Superfinal 2026",
           "local": "Vial",
           "visitante": "Imputables FC",
           "dia": "Sábado 19/12",
