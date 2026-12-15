@@ -4602,3 +4602,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .promo-cat-A { background: #2F6CA8; } .promo-cat-B { background: #22814D; } .promo-cat-C { background: #D9770B; }
 .promo-res { font-size: 12px; font-weight: 600; opacity: .75; padding: 0 14px 8px 62px; }
 .promo-anual { margin: 0 0 16px; }
+
+/* Superfinal Anual */
+.sup-block { border-color: #E8C35A; background: linear-gradient(180deg, #FFFBEB 0%, var(--surface) 60%); }
+.sup-wrap { max-width: 420px; margin: 0 auto; }
+.sup-nota { margin-top: 8px; text-align: center; font-size: .82rem; color: var(--text-muted, #64748B); line-height: 1.4; }

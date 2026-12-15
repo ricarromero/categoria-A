@@ -2535,6 +2535,18 @@ const LIGA_DATA = {
           "fecha": "2026-12-05",
           "hora": "19:00",
           "cancha": "Cancha de Rugby"
+        },
+        {
+          "codigo": "SUP",
+          "n": 71,
+          "copa": "Superfinal Anual",
+          "ronda": "Superfinal",
+          "local": "Otro Equipo",
+          "visitante": "Jägermeister",
+          "dia": "Sábado 19/12",
+          "fecha": "2026-12-19",
+          "hora": "17:40",
+          "cancha": "Cancha de Fútbol"
         }
       ],
       "informeCuartos": "Cuartos de final",

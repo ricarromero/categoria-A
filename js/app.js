@@ -719,6 +719,32 @@
     };
   }
 
+  // Superfinal Anual (Campeón Apertura vs Campeón Clausura): partido con código SUP en crucesOficiales
+  function supBloque() {
+    const x = ((DATA.clausura.crucesOficiales && DATA.clausura.crucesOficiales.partidos) || []).find(p => p.codigo === 'SUP');
+    if (!x) return '';
+    const ok = x.golesL != null && x.golesV != null;
+    let g = null;
+    if (ok) g = x.ganador || (x.golesL !== x.golesV ? (x.golesL > x.golesV ? x.local : x.visitante) : (x.penalesL != null && x.penalesL !== x.penalesV ? (x.penalesL > x.penalesV ? x.local : x.visitante) : null));
+    const fa = DATA.apertura && DATA.apertura.playoffs && DATA.apertura.playoffs.faseCampeonato && DATA.apertura.playoffs.faseCampeonato.final;
+    const ap = (fa && fa.ganador) || '';
+    const xf = (DATA.clausura.crucesOficiales.partidos || []).find(p => p.codigo === 'F');
+    const cl = xf && xf.golesL != null ? (xf.ganador || (xf.golesL !== xf.golesV ? (xf.golesL > xf.golesV ? xf.local : xf.visitante) : (xf.penalesL != null ? (xf.penalesL > xf.penalesV ? xf.local : xf.visitante) : ''))) : '';
+    const t1 = ((DATA.tablaAnual || [])[0] || {}).equipo;
+    const papel = t => t === ap && t === cl ? 'campeón del Apertura y del Clausura' : t === ap ? 'campeón del Apertura' : t === cl ? 'campeón del Clausura' : t === t1 ? '1° de la Tabla Anual' : '';
+    const quien = [x.local, x.visitante].filter(papel).map(t => `<b>${escapeHtml(t)}</b>, ${papel(t)}`).join(' · ');
+    const sc = t => ok ? (x.local === t ? x.golesL : x.golesV) : undefined;
+    const pe = t => ok && x.penalesL != null ? (x.local === t ? x.penalesL : x.penalesV) : undefined;
+    const tm = t => bkTeamHtml(t, { score: sc(t), pen: pe(t), win: g === t, lose: g && g !== t });
+    const det = [x.dia, x.hora, (x.cancha || '').replace('Cancha de ', '')].filter(Boolean).join(' · ');
+    return `<div class="bracket-block sup-block">
+        <div class="bracket-title"><h3>Superfinal Anual</h3><span class="bracket-tag proy">Temporada 2026 · Confirmado</span></div>
+        <div class="sup-wrap"><div class="bk-match final"><div class="bk-code"><span>Superfinal</span><span>${ok ? (x.penalesL != null ? 'Penales' : 'Final') + (x.provisorio ? ' · prov.' : '') : escapeHtml(det || 'A jugar')}</span></div>${tm(x.local)}${tm(x.visitante)}</div>
+        <div class="bk-champion">★ ${g ? 'Campeón Anual 2026: ' + escapeHtml(g) : 'Campeón Anual 2026'}</div>
+        <div class="sup-nota">${quien ? quien + '. ' : ''}El ganador es el Campeón Anual 2026.</div></div>
+      </div>`;
+  }
+
   function renderProyeccionUnica() {
     const T = (DATA.clausura.tablas?.zonaA || []).slice().sort((x, y) => x.pos - y.pos);
     const at = n => T[n - 1]?.equipo;
@@ -794,6 +820,7 @@
         <div class="bracket-note" style="margin:0 0 14px; padding:10px 14px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; color:#166534;">
           ${OFI ? `<b>Cruces confirmados por la Liga</b> en el programa de partidos. ${OFI.nota || ''}` : `<b>Proyección con la tabla tras la Fecha ${DATA.clausura.ultimaFechaDisputada}.</b> No son cruces confirmados: cambian con cada fecha.`}
         </div>
+        ${supBloque()}
         <div class="bracket-block">
           <div class="bracket-title"><h3>Fase Campeonato</h3><span class="bracket-tag proy">${tag}</span></div>
           <div class="bracket-scroll"><div class="bracket">
@@ -866,7 +893,7 @@
         <div class="bracket-note" style="margin:0 0 14px; padding:10px 14px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; color:#166534;">
           ${OFI ? `<b>Cruces confirmados por la Liga</b> en el informe de la Fecha ${OFI.informe}. ${OFP.some(x => x.hora) ? `Cuartos de final: ${OFP[0].dia}.` : 'Días y horarios, a confirmar.'}` : `<b>Proyección con las tablas tras la Fecha ${pr.fecha}.</b> No son cruces confirmados: cambian con cada fecha.`}
         </div>
-
+        ${supBloque()}
         <div class="bracket-block">
           <div class="bracket-title"><h3>Fase Campeonato</h3><span class="bracket-tag proy">${tag}</span></div>
           <div class="bracket-scroll"><div class="bracket">
@@ -1214,7 +1241,7 @@
   // CRONOLOGÍA COMPLETA DE PARTIDOS (ÚLTIMOS 5 REALES)
   // =========================================================================
   // Partidos jugados de los playoffs del Clausura (crucesOficiales), del más reciente al más viejo
-  const PO_FASE = cod => cod === 'F' || cod === 'FP' ? 'Final' : cod === 'TP' ? '3° Puesto' : /^S/.test(cod) ? 'Semifinal' : 'Cuartos';
+  const PO_FASE = cod => cod === 'SUP' ? 'Superfinal' : cod === 'F' || cod === 'FP' ? 'Final' : cod === 'TP' ? '3° Puesto' : /^S/.test(cod) ? 'Semifinal' : 'Cuartos';
   function clausuraPlayoffMatches() {
     const co = DATA.clausura && DATA.clausura.crucesOficiales;
     return ((co && co.partidos) || [])
@@ -2152,7 +2179,7 @@
     wa: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
   };
-  function ftRonda(cod) { return /^S/.test(cod) ? 'Semifinales' : /^C/.test(cod) ? 'Cuartos' : 'Finales'; }
+  function ftRonda(cod) { return cod === 'SUP' ? 'Superfinal' : /^S/.test(cod) ? 'Semifinales' : /^C/.test(cod) ? 'Cuartos' : 'Finales'; }
   function ftEtapa(p) { return ({ F: 'Gran final', FP: 'Final', TP: '3° puesto' })[p.codigo] || ftRonda(p.codigo); }
   function ftFecha(p) {
     if (!p.fecha) return p.dia || '';
@@ -2188,7 +2215,7 @@
       const pen = jugado && p.penalesL != null ? `<small>pen. ${p.penalesL}-${p.penalesV}</small>` : '';
       const fots = a.fotografos.map(id => { const f = F.fotografos[id] || { nombre: id }; return `<div class="ft-fot">${ftAvatar(id, f)}<div class="ft-fn"><b>${escapeHtml(f.nombre)}</b>${f.usuario ? `<small>@${escapeHtml(f.usuario)}</small>` : ''}</div><div class="ft-redes">${ftRedes(f)}</div></div>`; }).join('');
       return `<article class="ft-card">
-        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : 'Copa de Oro'}</span><span>${escapeHtml(ftEtapa(p))} · ${escapeHtml(ftFecha(p))}</span></div>
+        <div class="ft-meta"><span class="ft-copa"><b class="ft-cat ft-cat-${a.cat}">${a.cat}</b>${p.copa === 'Copa de Plata' ? 'Copa de Plata' : p.codigo === 'SUP' ? 'Superfinal Anual' : 'Copa de Oro'}</span><span>${escapeHtml(ftEtapa(p))} · ${escapeHtml(ftFecha(p))}</span></div>
         <div class="ft-match"><span class="ft-t r">${escapeHtml(p.local)}</span>${crest(p.local)}<span class="ft-sc">${jugado ? `${p.golesL}<i>-</i>${p.golesV}` : 'vs'}${pen}</span>${crest(p.visitante)}<span class="ft-t">${escapeHtml(p.visitante)}</span></div>
         ${fots}
         ${a.url ? `<a class="ft-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Ver álbum y comprar fotos →</a>` : '<span class="ft-btn ft-btn-off">Álbum disponible muy pronto</span>'}
@@ -3386,7 +3413,7 @@
       const ps = sel.map(x => ({
         local: x.local, visitante: x.visitante, golesL: x.golesL, golesV: x.golesV, penalesL: x.penalesL, penalesV: x.penalesV,
         estado: jug(x) ? 'finalizado' : 'pendiente', ganadorPen: x.penalesL == null ? x.ganador : null, dia: x.dia, hora: x.hora,
-        cancha: (x.cancha || '') + (x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
+        cancha: (x.cancha || '') + (x.codigo === 'SUP' ? ' · Superfinal' : x.codigo === 'F' ? ' · Gran final' : x.codigo === 'FP' ? ' · Final Plata' : x.codigo === 'TP' ? ' · 3° puesto' : x.copa === 'Copa de Plata' ? ' · Plata' : x.copa === 'Fase Campeonato' ? ' · Campeonato' : ''), nota: (x.ganador && x.penalesL == null ? x.ganador + ' ganó por penales' : '') || (x.provisorio ? 'Resultado provisorio' : '') }));
       const dias = [...new Set(ps.map(p => p.dia).filter(Boolean))];
       const rs = [...new Set(sel.map(x => x.ronda))];
       return { nombre: rs.length === 1 ? rs[0] : 'Playoffs', dia: dias.join(' y '), partidos: ps, playoffs: true };

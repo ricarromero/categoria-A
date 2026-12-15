@@ -818,6 +818,18 @@
           "fecha": "2026-12-05",
           "hora": "15:00",
           "cancha": "Cancha de Rugby"
+        },
+        {
+          "codigo": "SUP",
+          "n": 71,
+          "copa": "Superfinal Anual",
+          "ronda": "Superfinal",
+          "local": "Vial",
+          "visitante": "Imputables FC",
+          "dia": "Sábado 19/12",
+          "fecha": "2026-12-19",
+          "hora": "15:00",
+          "cancha": "Cancha de Fútbol"
         }
       ],
       "informeCuartos": "Cuartos de final"
