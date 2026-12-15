@@ -829,7 +829,7 @@
           "dia": "Sábado 19/12",
           "fecha": "2026-12-19",
           "hora": "15:00",
-          "cancha": "Cancha de Fútbol"
+          "cancha": "Estadio del Bicentenario"
         }
       ],
       "informeCuartos": "Cuartos de final"

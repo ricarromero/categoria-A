@@ -3489,14 +3489,14 @@
           <span class="ini-team">${escapeHtml(p.local)}${crest(p.local)}</span>
           ${p.estado === 'finalizado' ? `<span class="ini-score">${p.golesL}<i>-</i>${p.golesV}${p.penalesL != null ? `<small style="display:block;font-size:.65em;opacity:.75">pen. ${p.penalesL}-${p.penalesV}</small>` : (p.ganadorPen ? `<small style="display:block;font-size:.6em;opacity:.8">pasa ${escapeHtml(p.ganadorPen)} (pen.)</small>` : '')}</span>` : '<span class="ini-vs">vs</span>'}
           <span class="ini-team r">${crest(p.visitante)}${escapeHtml(p.visitante)}</span>
-          ${p.estado === 'finalizado' ? (/no se present/i.test(p.nota || '') ? `<span class="ini-cancha ini-final" title="${escapeHtml(p.nota)}">W.O.</span>` : '<span class="ini-cancha ini-final">Final</span>') : (p.cancha ? `<span class="ini-cancha">${escapeHtml(p.cancha.replace('Cancha de ', ''))}</span>` : '')}
+          ${p.estado === 'finalizado' ? (/no se present/i.test(p.nota || '') ? `<span class="ini-cancha ini-final" title="${escapeHtml(p.nota)}">W.O.</span>` : '<span class="ini-cancha ini-final">Final</span>') : (p.cancha ? `<span class="ini-cancha">${escapeHtml(p.cancha.replace('Cancha de ', '').replace('Estadio del ', ''))}</span>` : '')}
         </a>`;
       }).join('');
       return `<div class="ini-block ini-cat-${c} ${conHora ? '' : 'sin-hora'}">
           <div class="ini-block-head">
             <span class="ini-chip">${c}</span>
             <b>${catNombre(c)} · ${escapeHtml(f.nombre)}</b>
-            <span class="ini-dia">${dia ? (variosDias ? 'El Palomar' : escapeHtml(dia) + ' · El Palomar') : 'Día y horario a confirmar'}</span>
+            ${(() => { const lugar = ps.length && ps.every(p => /Bicentenario/.test(p.cancha || '')) ? 'Estadio del Bicentenario' : 'El Palomar'; return `<span class="ini-dia">${dia ? (variosDias ? lugar : escapeHtml(dia) + ' · ' + lugar) : 'Día y horario a confirmar'}</span>`; })()}
           </div>
           ${filas}
           ${libres.length ? `<div class="ini-libre">Libre: ${libres.map(escapeHtml).join(', ')}</div>` : ''}
