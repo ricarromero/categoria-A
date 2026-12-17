@@ -14,7 +14,7 @@
     de_zurda: ['img/de_zurda_portada.jpg', '50% 62%'],
     al_costado: ['img/al_costado_portada.jpg', '50% 66%'],
     malvinas: ['img/malvinas_portada.jpg', '50% 58%'],
-    nottingham: ['img/nottingham_portada.jpg', '50% 22%']
+    nottingham: ['img/nottingham_portada.jpg', '50% 15%']
   };
   V2.portadaEquipo = id => (PORTADAS[String(id || '').toLowerCase()] || [null])[0];
   V2.portadaPos = id => (PORTADAS[String(id || '').toLowerCase()] || [])[1] || '';
