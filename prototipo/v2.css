@@ -1195,3 +1195,11 @@ html.av-abierto{overflow:hidden}
   .av-panel{max-width:100vw;width:100%;border-radius:22px 22px 0 0;max-height:88vh;transform:translateY(100%)}
   .av-bell{width:38px;height:38px;margin-left:6px}.av-bell svg{width:20px;height:20px}
 }
+/* Historia: tarjetas en columna y centradas (texto con más ancho) */
+.v2-hist-l{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.v2-hist-l li{flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;padding:18px 14px 16px}
+.v2-hist-l li .v2-pal-i{order:-1}
+.v2-hist-y{min-width:0;line-height:1}
+.v2-hist-l li b{font-size:16px;line-height:1.2;text-wrap:balance}
+.v2-hist-l li small{margin-top:4px;line-height:1.35;text-wrap:balance}
+@media (max-width:640px){.v2-hist-l{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-hist-l li{padding:14px 10px}}
