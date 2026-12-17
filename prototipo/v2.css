@@ -1183,7 +1183,7 @@ html.av-abierto{overflow:hidden}
 .av-pie{position:sticky;bottom:0;margin:0 -22px;padding:14px 22px 18px;background:linear-gradient(180deg,rgba(14,22,38,0),#0E1626 18px)}
 .av-ok{width:100%;border:0;border-radius:14px;padding:15px;background:#F5C542;color:#0E1626;font:900 16px/1 'Inter Tight',system-ui,sans-serif;cursor:pointer}
 .av-ok:disabled{opacity:.45;cursor:default}
-.av-sec{display:flex;gap:8px;margin-top:8px}
+.av-sec{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.av-sec .av-off{flex-basis:100%}
 .av-sec button{flex:1;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:12px;padding:10px;font:700 13px/1 'Inter Tight',system-ui,sans-serif;cursor:pointer}
 .av-msj{min-height:18px;margin-top:8px;font-size:13px;text-align:center;opacity:.85}.av-msj.ok{color:#9BE3B1}.av-msj.err{color:#FF9B9B}
 .av-bloq{margin:14px 0 22px;font-size:15px;line-height:1.5}.av-bloq b{color:#F5C542}

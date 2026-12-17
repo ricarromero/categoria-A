@@ -103,13 +103,14 @@
       <div class="av-eqs">${eqs || '<p class="av-nota">Sin equipos cargados.</p>'}</div>
       <div class="av-pie">
         <button class="av-ok" ${n ? '' : 'disabled'}>${activo ? 'Guardar cambios' : 'Activar avisos'}</button>
-        ${activo ? '<div class="av-sec"><button class="av-prueba">Mandarme una prueba</button><button class="av-off">Desactivar</button></div>' : ''}
+        ${activo ? '<div class="av-sec"><button class="av-prueba">Mandarme una prueba</button><button class="av-ej">Ver ejemplos</button><button class="av-off">Desactivar</button></div>' : ''}
         <div class="av-msj"></div>
       </div>`;
     c.querySelectorAll('[data-t]').forEach(x => x.addEventListener('click', () => alternar(x.dataset.t)));
     c.querySelectorAll('[data-tab]').forEach(x => x.addEventListener('click', () => { tab = x.dataset.tab; pintar(); }));
     c.querySelector('.av-ok').addEventListener('click', activar);
     const pr = c.querySelector('.av-prueba'); if (pr) pr.addEventListener('click', prueba);
+    const ej = c.querySelector('.av-ej'); if (ej) ej.addEventListener('click', ejemplos);
     const off = c.querySelector('.av-off'); if (off) off.addEventListener('click', desactivar);
   }
 
@@ -152,6 +153,11 @@
   async function prueba() {
     msj('Mandando…');
     try { const s = await suscripcion(); if (!s) throw new Error('No hay avisos activos en este teléfono'); await post({ accion: 'prueba', endpoint: s.endpoint }); msj('Enviado. Te debería llegar en unos segundos.', 'ok'); }
+    catch (e) { msj(e.message || String(e), 'err'); }
+  }
+  async function ejemplos() {
+    msj('Mandando 4 avisos de ejemplo, uno cada pocos segundos…');
+    try { const s = await suscripcion(); if (!s) throw new Error('No hay avisos activos en este teléfono'); const j = await post({ accion: 'ejemplos', endpoint: s.endpoint }); msj(`Listo: ${j.enviados} avisos de ejemplo enviados.`, 'ok'); }
     catch (e) { msj(e.message || String(e), 'err'); }
   }
   async function desactivar() {

@@ -70,6 +70,25 @@ module.exports = async (req, res) => {
       return res.json({ ok: st >= 200 && st < 300, estado: st });
     }
 
+    if (accion === 'ejemplos') {
+      // Manda a ESE teléfono solamente una tanda de avisos de muestra, para ver cómo se ven
+      if (typeof b.endpoint !== 'string') return res.status(400).json({ ok: false, error: 'Falta la suscripción' });
+      const id = P.idDe(b.endpoint);
+      const raw = await P.redis('HGET', 'liga:subs', id);
+      if (!raw) return res.status(404).json({ ok: false, error: 'Este teléfono no tiene los avisos activados' });
+      if (!(await P.redis('SET', 'liga:ejemplos:' + id, '1', 'NX', 'EX', 60))) return res.status(429).json({ ok: false, error: 'Esperá un minuto para ver los ejemplos otra vez' });
+      const s = JSON.parse(raw);
+      const ej = [
+        { titulo: '⚽ Hoy juega Vial', cuerpo: '15:00 hs · Vial vs Imputables FC · Estadio del Bicentenario (Superfinal 2026)', url: './?cat=c#fixture', tag: 'ej-hoy' },
+        { titulo: '🏁 Final · Necaxa 2-1 Central', cuerpo: 'Categoría B · Superfinal 2026. Resultado provisorio hasta el informe oficial.', url: './?cat=b#fixture', tag: 'ej-res' },
+        { titulo: '🏆 ¡Tercer Tiempo campeona!', cuerpo: 'Liga Femenina · Gran final: Tercer Tiempo 2-1 Galana. Mirá cómo quedó el cuadro.', url: './?cat=f#fixture', tag: 'ej-camp' },
+        { titulo: '📢 Cambio de horario', cuerpo: 'La Superfinal de la A pasa a las 18:30 hs. Mismo lugar: Estadio del Bicentenario.', url: './', tag: 'ej-manual' },
+      ];
+      let ok = 0;
+      for (const d of ej) { const st = await P.enviarA(s.sub, d); if (st >= 200 && st < 300) ok++; await esperar(2500); }
+      return res.json({ ok: ok > 0, enviados: ok });
+    }
+
     // Acciones de administración (con el PIN de /cargar)
     const ip = ipDe(req);
     if (bloqueada(ip)) { await esperar(1500); return res.status(429).json({ ok: false, error: 'Demasiados intentos. Esperá 15 minutos.' }); }
