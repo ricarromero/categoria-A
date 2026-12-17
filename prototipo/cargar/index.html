@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cargar resultados · La Liga Universitaria</title>
+<link rel="icon" type="image/png" href="../../public/logo_liga.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c:#2F6CA8;--cd:#14283F;--cl:#8FCBFF;--ink:#0E0E0E;--mut:#5A5F66;--soft:#F2F2F0;--ln:#E3E3E0;--ok:#166534;--okbg:#E7F5EC;--err:#B42318;--errbg:#FDE8E4;--f:'Inter Tight',system-ui,sans-serif}
+html[data-cat="B"]{--c:#22814D;--cd:#0B2E1B;--cl:#9BE3B1}
+html[data-cat="C"]{--c:#D9770B;--cd:#5E2A05;--cl:#FFD7A1}
+html[data-cat="F"]{--c:#B0237F;--cd:#2E0B3F;--cl:#FFC7EC}
+html[data-cat="CC"]{--c:#7A1424;--cd:#3A0710;--cl:#FFB3BF}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);background:#FFFFFF;color:var(--ink);-webkit-font-smoothing:antialiased}
+header{position:relative;overflow:hidden;background:var(--c);color:#FFFFFF;padding:14px 16px 60px;transition:background .2s}
+header::before{content:"";position:absolute;inset:0;background:url(../img/hinchada.jpg) center 55%/cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.55}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 10%,transparent 100%)}
+.hb{position:relative;z-index:1;max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.home{display:flex;align-items:center;gap:6px;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:13px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:9px 14px;flex:none;min-height:40px}
+header img{height:28px}
+header .who{margin-left:auto;font-size:12px;opacity:.85;text-align:right}
+.ht{position:relative;z-index:1;max-width:760px;margin:22px auto 0}
+.ht p{margin:0 0 6px;font:700 11px var(--f);letter-spacing:1.6px;text-transform:uppercase;color:var(--cl)}
+header h1{margin:0;font:900 clamp(34px,9vw,56px)/.9 var(--f);letter-spacing:-.03em;text-transform:uppercase}
+main{position:relative;max-width:760px;margin:-34px auto 0;background:#FFFFFF;border-radius:26px 26px 0 0;padding:22px 16px 40px}
+.box{background:var(--soft);border-radius:22px;padding:20px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px;color:var(--mut)}
+input[type=text],input[type=password],input[type=number]{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;width:100%;background:#FFFFFF;color:var(--ink)}
+input:focus{outline:3px solid color-mix(in srgb,var(--c) 35%,transparent);border-color:var(--c)}
+button{font:inherit;font-weight:800;border:0;border-radius:22px;padding:11px 18px;cursor:pointer;min-height:44px}
+.btn{background:var(--c);color:#FFFFFF}
+.btn:disabled{opacity:.5;cursor:default}
+.btn2{background:var(--soft);color:var(--ink)}
+.del{background:transparent;color:var(--err);padding:11px 8px}
+.msg{margin-top:10px;font-weight:700;font-size:14px}
+.msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.tab{padding:0;min-height:48px;border-radius:16px;font:900 20px var(--f);color:#FFFFFF;opacity:.4;transition:opacity .15s,transform .15s}
+.tab.on{opacity:1;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 10px}
+.fh b{font:900 22px var(--f);letter-spacing:-.02em}
+.fh span{font-size:12px;color:var(--mut);font-weight:600;text-align:right}
+.m{background:#FFFFFF;border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:10px}
+.m.hecho{border-color:color-mix(in srgb,var(--c) 45%,#FFFFFF);background:color-mix(in srgb,var(--c) 4%,#FFFFFF)}
+.mt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.row{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 68px;align-items:center;gap:10px}
+.tm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.1;min-width:0}
+.tm span{min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+.tm small{margin-left:auto;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.ph{width:36px;height:36px;border-radius:50%;background:var(--soft);flex:none}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tm img{width:36px;height:36px;object-fit:contain;flex:none;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 1px var(--ln);padding:3px}
+.g{text-align:center;font:900 28px var(--f)!important;padding:8px 0!important;height:56px;border-radius:14px!important;background:var(--soft)!important;border-color:transparent!important}
+.extra{display:none;margin-top:10px;gap:8px;grid-template-columns:1fr 1fr;align-items:end}
+.extra.on{display:grid}
+.extra .full{grid-column:1/-1}
+.acts{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts .mas{background:transparent;color:var(--c);padding:8px 4px;font-size:14px}
+.acts .st{margin-left:auto;font-size:13px;font-weight:700}
+.st.ok{color:var(--ok)} .st.err{color:var(--err)} .st.pend{color:var(--mut)}
+.badge{display:inline-block;background:var(--c);color:#FFFFFF;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800}
+.empty{color:var(--mut);text-align:center;padding:30px 10px;background:var(--soft);border-radius:20px}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="hb"><a class="home" href="../" title="Ir al inicio" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><img src="../../public/logo_liga.png" alt="La Liga Universitaria"><div class="who" id="who"></div></div>
+<div class="ht"><p id="hk">Página interna</p><h1>Cargar resultados</h1></div></header>
+<main>
+  <div id="login" class="box">
+    <div style="font-weight:900;font-size:24px;letter-spacing:-.02em">Entrar</div>
+    <p class="note" style="margin-top:6px">Página interna para cargar resultados provisorios. Las tablas oficiales se actualizan solo con el informe de la Liga.</p>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••••••">
+    <div style="margin-top:16px"><button class="btn" id="entrar">Entrar</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="lista"></div>
+    <p class="note">Cada resultado guardado aparece en la página en más o menos un minuto (Inicio y Fixture). Si te equivocás, cambiá los números y guardá de nuevo, o tocá "Borrar".</p>
+  </div>
+</main>
+<script src="../../js/data.js"></script>
+<script src="../../js/data_b.js"></script>
+<script src="../../js/data_c.js"></script>
+<script src="../../js/data_f.js"></script>
+<script src="../../js/data_bc.js"></script>
+<script src="../../js/parciales.js"></script>
+<script src="../../js/parciales_apply.js"></script>
+<script src="../../js/cc_model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DATOS = { A: window.LIGA_DATA, B: window.LIGA_DATA_B, C: window.LIGA_DATA_C, F: window.LIGA_DATA_F };
+  const COL = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: 'linear-gradient(135deg,#D1238C,#8B2FC9)', CC: '#7A1424' };
+  const NOM = { A: 'Categoría A', B: 'Categoría B', C: 'Categoría C', F: 'Liga Femenina', CC: 'Copa Challenger' };
+  const TABS = ['A', 'B', 'C', 'F', 'CC'];
+  const RONDA = { 1: '16avos', 2: 'Octavos', 3: 'Cuartos', 4: 'Semifinal', 5: 'Final' };
+  const PARC = Object.assign({}, (window.LIGA_PARCIALES && window.LIGA_PARCIALES.resultados) || {});
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let PIN = '', POR = '', CAT = ls.get('carga_cat') || 'A';
+
+  async function api(body) {
+    const r = await fetch('/api/guardar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pin: PIN, por: POR }, body)) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.ok) throw new Error(j.error || ('Error ' + r.status));
+    return j;
+  }
+
+  $('#entrar').addEventListener('click', async () => {
+    const pin = $('#pin').value.trim();
+    const m = $('#loginMsg'); m.className = 'msg';
+    if (!/^\d{4,12}$/.test(pin)) { m.className = 'msg err'; m.textContent = 'El PIN son solo números.'; return; }
+    PIN = pin;
+    $('#entrar').disabled = true; m.textContent = 'Verificando…';
+    try { await api({ accion: 'verificar' }); $('#login').hidden = true; $('#app').hidden = false; render(); }
+    catch (e) { m.className = 'msg err'; m.textContent = e.message; PIN = ''; }
+    $('#entrar').disabled = false;
+  });
+  $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#entrar').click(); });
+
+  const escudo = (D, n) => {
+    const e = (D.equipos || []).find(x => x.nombre === n);
+    if (e && e.escudo) return '../../' + e.escudo;
+    const cc = (window.LIGA_DATA && window.LIGA_DATA.copaChallenger && window.LIGA_DATA.copaChallenger.escudos) || {};
+    return cc[n] ? '../../' + cc[n] : '';
+  };
+
+  // Fechas a mostrar: la primera sin informe oficial (y la siguiente si ya tiene horarios) + partidos pendientes de fechas viejas
+  function fechasDe(D) {
+    const fs = (D.clausura && D.clausura.fechas) || [];
+    const out = [];
+    fs.forEach(f => {
+      const pend = (f.partidos || []).filter(p => p.estado === 'pendiente');
+      if (f.disputada && pend.length) out.push({ f, partidos: pend, atrasada: true });
+    });
+    const sin = fs.filter(f => !f.disputada);
+    sin.forEach((f, i) => {
+      const conHora = (f.partidos || []).some(p => p.hora);
+      if (i === 0 || conHora) out.push({ f, partidos: (f.partidos || []).filter(p => p.estado !== 'libre') });
+    });
+    return out;
+  }
+
+  function render() {
+    if (!TABS.includes(CAT)) CAT = 'A';
+    document.documentElement.dataset.cat = CAT;
+    const hk = document.getElementById('hk'); if (hk) hk.textContent = NOM[CAT] + ' · Resultados provisorios';
+    $('#tabs').innerHTML = TABS.map(c => `<button class="tab ${c === CAT ? 'on' : ''}" data-c="${c}" style="background:${COL[c]}">${c === 'CC' ? 'Copa' : c}</button>`).join('');
+    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { CAT = b.dataset.c; ls.set('carga_cat', CAT); render(); }));
+    if (CAT === 'CC') return renderCopa();
+    const D = DATOS[CAT];
+    const grupos = D ? fechasDe(D) : [];
+    const PO = ((D && D.clausura && D.clausura.crucesOficiales && D.clausura.crucesOficiales.partidos) || []).filter(x => x.golesL == null || x.provisorio);
+    if (PO.length) {
+      const hm = h => { const [a, b] = (h || '99:99').split(':').map(Number); return a * 60 + b; };
+      const ord = PO.slice().sort((x, y) => (x.copa === y.copa ? 0 : x.copa === 'Fase Campeonato' ? -1 : 1) || (x.fecha || '').localeCompare(y.fecha || '') || hm(x.hora) - hm(y.hora));
+      let ronda = null;
+      $('#lista').innerHTML = ord.map(x => {
+        const h = x.ronda + x.copa !== ronda ? `<div class="fh"><b>${esc(x.copa)}</b><span>${esc(x.ronda)}</span></div>` : '';
+        ronda = x.ronda + x.copa;
+        const p = { local: x.local, visitante: x.visitante, dia: x.dia, hora: x.hora, cancha: x.cancha, estado: x.golesL != null ? 'finalizado' : 'pendiente', golesL: x.golesL, golesV: x.golesV };
+        if (x.penalesL != null) { p.penalesL = x.penalesL; p.penalesV = x.penalesV; }
+        return h + card(D, { numero: x.n }, p, x.codigo, 'playoffs');
+      }).join('') + grupos.map(g => `
+      <div class="fh"><b>Fecha ${g.f.numero}${g.atrasada ? ' · pendiente' : ''}</b><span>${esc(g.f.dia || '')}</span></div>
+      ${g.partidos.map(p => card(D, g.f, p)).join('')}`).join('');
+      document.querySelectorAll('.m').forEach(bind);
+      return;
+    }
+    if (!grupos.length) { $('#lista').innerHTML = `<div class="empty">No hay partidos para cargar en ${NOM[CAT]}.</div>`; return; }
+    $('#lista').innerHTML = grupos.map(g => `
+      <div class="fh"><b>Fecha ${g.f.numero}${g.atrasada ? ' · pendiente' : ''}</b><span>${esc(g.f.dia || '')}</span></div>
+      ${g.partidos.map(p => card(D, g.f, p)).join('')}`).join('');
+    document.querySelectorAll('.m').forEach(bind);
+  }
+
+  // Copa Challenger: partidos con los dos equipos definidos y sin resultado oficial
+  function renderCopa() {
+    const D = window.LIGA_DATA;
+    const M = window.ccModel && window.ccModel(D && D.copaChallenger);
+    const ps = M ? M.all.filter(m => m.a.nombre && m.b.nombre && (!m.res || m.res.provisorio)) : [];
+    if (!ps.length) { $('#lista').innerHTML = `<div class="empty">No hay partidos de la Copa Challenger para cargar.</div>`; return; }
+    const fd = d => { if (!d) return ''; const [y, mo, da] = d.split('-').map(Number); return ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][new Date(y, mo - 1, da).getDay()] + ' ' + da + '/' + mo; };
+    let ronda = null;
+    $('#lista').innerHTML = ps.map(m => {
+      const h = m.r !== ronda ? `<div class="fh"><b>${RONDA[m.r] || 'Ronda ' + m.r}</b><span>Copa Challenger</span></div>` : '';
+      ronda = m.r;
+      const p = { local: m.a.nombre, visitante: m.b.nombre, dia: fd(m.date), hora: m.t || '', cancha: m.c ? (m.c === 'R' ? 'Rugby' : 'Fútbol') : '', estado: m.res ? 'finalizado' : 'pendiente' };
+      if (m.res) { p.golesL = m.res.a; p.golesV = m.res.b; if (m.res.pa != null) { p.penalesL = m.res.pa; p.penalesV = m.res.pb; } }
+      return h + card(D, { numero: m.no }, p, 'P' + m.no);
+    }).join('');
+    document.querySelectorAll('.m').forEach(bind);
+  }
+
+  function card(D, f, p, codigo, torneo) {
+    const copa = CAT === 'CC' || torneo === 'playoffs';
+    torneo = CAT === 'CC' ? 'challenger' : (torneo || 'clausura');
+    const clave = [CAT === 'CC' ? 'A' : CAT, torneo, f.numero, p.local, p.visitante].join('|');
+    const r = PARC[clave];
+    const tiene = p.estado === 'finalizado';
+    const gl = tiene ? p.golesL : '', gv = tiene ? p.golesV : '';
+    const det = [p.dia, p.hora ? p.hora + ' hs' : '', (p.cancha || '').replace('Cancha de ', '')].filter(Boolean).join(' · ');
+    const pen = p.penalesL !== undefined;
+    return `<div class="m ${tiene ? 'hecho' : ''}" data-clave="${esc(clave)}" data-torneo="${torneo}" data-fecha="${f.numero}" data-local="${esc(p.local)}" data-visitante="${esc(p.visitante)}">
+      <div class="mt"><span>${codigo ? esc(codigo) + ' · ' : ''}${esc(det || 'Horario a confirmar')}</span><span>${tiene ? `<span class="badge">Cargado</span>` : ''}</span></div>
+      <div class="row">
+        <div class="ln"><div class="tm">${escudo(D, p.local) ? `<img src="${esc(escudo(D, p.local))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.local)}</span><small>${copa ? '' : 'Local'}</small></div>
+          <input class="g gl" type="number" inputmode="numeric" min="0" max="50" value="${gl}" aria-label="Goles ${esc(p.local)}"></div>
+        <div class="ln"><div class="tm">${escudo(D, p.visitante) ? `<img src="${esc(escudo(D, p.visitante))}" alt="">` : '<i class="ph"></i>'}<span>${esc(p.visitante)}</span><small>${copa ? '' : 'Visitante'}</small></div>
+          <input class="g gv" type="number" inputmode="numeric" min="0" max="50" value="${gv}" aria-label="Goles ${esc(p.visitante)}"></div>
+      </div>
+      <div class="extra ${pen || (r && r.nota) ? 'on' : ''}">
+        <div><label>Penales ${esc(p.local)}</label><input class="pl" type="number" inputmode="numeric" min="0" max="50" value="${pen ? p.penalesL : ''}"></div>
+        <div><label>Penales ${esc(p.visitante)}</label><input class="pv" type="number" inputmode="numeric" min="0" max="50" value="${pen ? p.penalesV : ''}"></div>
+        <div class="full" ${copa ? 'hidden' : ''}><label>Nota (opcional)</label><input class="nota" type="text" maxlength="80" placeholder="${copa ? 'Si empatan, cargá los penales arriba' : 'Ej: No se presentó Timba'}" value="${esc(r && r.nota ? r.nota : '')}"></div>
+      </div>
+      <div class="acts"><button class="btn guardar">Guardar</button>${r ? '<button class="del borrar">Borrar</button>' : ''}<button class="mas">${copa ? 'Penales' : 'Penales / nota'}</button><span class="st"></span></div>
+    </div>`;
+  }
+
+  function bind(el) {
+    const st = el.querySelector('.st');
+    const num = s => { const v = el.querySelector(s).value.trim(); return v === '' ? null : Number(v); };
+    const copa = CAT === 'CC' || el.dataset.torneo === 'playoffs';
+    const base = () => ({ cat: CAT === 'CC' ? 'A' : CAT, torneo: el.dataset.torneo || 'clausura', fecha: Number(el.dataset.fecha), local: el.dataset.local, visitante: el.dataset.visitante });
+    el.querySelector('.mas').addEventListener('click', () => el.querySelector('.extra').classList.toggle('on'));
+    el.querySelector('.guardar').addEventListener('click', async () => {
+      const gl = num('.gl'), gv = num('.gv'), pl = num('.pl'), pv = num('.pv');
+      const ent = x => x !== null && Number.isInteger(x) && x >= 0 && x <= 50;
+      if (!ent(gl) || !ent(gv)) { st.className = 'st err'; st.textContent = 'Completá los dos goles'; return; }
+      if ((pl !== null || pv !== null) && !(ent(pl) && ent(pv))) { st.className = 'st err'; st.textContent = 'Completá los dos penales'; return; }
+      if (copa && gl === gv && (pl === null || pl === pv)) { el.querySelector('.extra').classList.add('on'); st.className = 'st err'; st.textContent = 'Empate: cargá los penales'; return; }
+      const body = Object.assign(base(), { golesL: gl, golesV: gv, nota: el.querySelector('.nota').value.trim() });
+      if (pl !== null) { body.penalesL = pl; body.penalesV = pv; }
+      const b = el.querySelector('.guardar'); b.disabled = true; st.className = 'st pend'; st.textContent = 'Guardando…';
+      try {
+        const j = await api(body);
+        PARC[el.dataset.clave] = j.item;
+        st.className = 'st ok'; st.textContent = '✓ Guardado · en la web en ~1 min';
+        el.classList.add('hecho');
+        if (!el.querySelector('.borrar')) { const d = document.createElement('button'); d.className = 'del borrar'; d.textContent = 'Borrar'; b.after(d); d.addEventListener('click', () => borrar(el)); }
+      } catch (e) { st.className = 'st err'; st.textContent = e.message; }
+      b.disabled = false;
+    });
+    const d = el.querySelector('.borrar'); if (d) d.addEventListener('click', () => borrar(el));
+    function borrar(el2) {
+      if (!window.confirm || !confirm('¿Borrar el resultado cargado de este partido?')) return;
+      st.className = 'st pend'; st.textContent = 'Borrando…';
+      api(Object.assign(base(), { accion: 'borrar' })).then(() => {
+        delete PARC[el2.dataset.clave];
+        el2.querySelector('.gl').value = ''; el2.querySelector('.gv').value = '';
+        el2.classList.remove('hecho'); const x = el2.querySelector('.borrar'); if (x) x.remove();
+        st.className = 'st ok'; st.textContent = '✓ Borrado';
+      }).catch(e => { st.className = 'st err'; st.textContent = e.message; });
+    }
+  }
+})();
+</script>
+</body>
+</html>

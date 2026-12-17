@@ -58,6 +58,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .badge{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
 .note{font-size:13px;color:var(--mut);line-height:1.4;margin-top:14px}
+details.av-adm{margin-top:18px;background:#FFF;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details.av-adm summary{font-weight:800;cursor:pointer}
+details.av-adm label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+details.av-adm select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%;background:#FFF;color:var(--txt);margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -74,7 +78,19 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div id="app" hidden>
     <div class="tabs" id="tabs"></div>
     <div id="lista"></div>
-    <p class="note">Cada resultado guardado aparece en la página en más o menos un minuto (Inicio y Fixture). Si te equivocás, cambiá los números y guardá de nuevo, o tocá "Borrar".</p>
+    <p class="note">Cada resultado guardado aparece en la página en más o menos un minuto (Inicio y Fixture). Si te equivocás, cambiá los números y guardá de nuevo, o tocá "Borrar". Al guardar, les llega un aviso a quienes siguen a esos equipos.</p>
+    <details class="av-adm" id="avAdm">
+      <summary>🔔 Mandar un aviso</summary>
+      <p class="note" id="avCuenta">Avisos para los que activaron la campanita en la página.</p>
+      <label for="avTit">Título</label>
+      <input id="avTit" type="text" maxlength="80" placeholder="Ej: Se suspendió la fecha por lluvia">
+      <label for="avTxt">Texto</label>
+      <input id="avTxt" type="text" maxlength="220" placeholder="Ej: Los partidos de hoy pasan al sábado 20/12">
+      <label for="avA">A quién</label>
+      <select id="avA"><option value="todo">A todos</option><option value="A">Categoría A</option><option value="B">Categoría B</option><option value="C">Categoría C</option><option value="F">Liga Femenina</option></select>
+      <button class="btn" id="avEnviar">Mandar aviso</button>
+      <div class="msg" id="avMsg"></div>
+    </details>
   </div>
 </main>
 <script src="../js/data.js"></script>
@@ -118,6 +134,28 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     $('#entrar').disabled = false;
   });
   $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#entrar').click(); });
+  // Avisos manuales (notificaciones push a quienes activaron la campanita)
+  async function avisos(body) {
+    const r = await fetch('/api/avisos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pin: PIN }, body)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Error ' + r.status);
+    return j;
+  }
+  $('#avAdm').addEventListener('toggle', async () => {
+    if (!$('#avAdm').open) return;
+    try { const j = await avisos({ accion: 'contar' }); $('#avCuenta').textContent = `Hay ${j.total} ${j.total === 1 ? 'teléfono' : 'teléfonos'} con los avisos activados.`; }
+    catch (e) { $('#avCuenta').textContent = e.message; }
+  });
+  $('#avEnviar').addEventListener('click', async () => {
+    const m = $('#avMsg'), b = $('#avEnviar');
+    const titulo = $('#avTit').value.trim(), cuerpo = $('#avTxt').value.trim(), a = $('#avA').value;
+    if (!titulo) { m.className = 'msg err'; m.textContent = 'Poné un título.'; return; }
+    if (!confirm(`¿Mandar "${titulo}" ${a === 'todo' ? 'a todos' : 'a la ' + ({ A: 'Categoría A', B: 'Categoría B', C: 'Categoría C', F: 'Liga Femenina' })[a]}?`)) return;
+    b.disabled = true; m.className = 'msg'; m.textContent = 'Mandando…';
+    try { const j = await avisos({ accion: 'enviar', titulo, cuerpo, a }); m.className = 'msg ok'; m.textContent = `✓ Enviado a ${j.enviados} de ${j.destinatarios}.`; $('#avTit').value = ''; $('#avTxt').value = ''; }
+    catch (e) { m.className = 'msg err'; m.textContent = e.message; }
+    b.disabled = false;
+  });
 
   const escudo = (D, n) => {
     const e = (D.equipos || []).find(x => x.nombre === n);
@@ -249,7 +287,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       try {
         const j = await api(body);
         PARC[el.dataset.clave] = j.item;
-        st.className = 'st ok'; st.textContent = '✓ Guardado · en la web en ~1 min';
+        st.className = 'st ok'; st.textContent = '✓ Guardado · en la web en ~1 min' + (j.avisos && j.avisos.enviados ? ` · 🔔 avisado a ${j.avisos.enviados}` : '');
         el.classList.add('hecho');
         if (!el.querySelector('.borrar')) { const d = document.createElement('button'); d.className = 'del borrar'; d.textContent = 'Borrar'; b.after(d); d.addEventListener('click', () => borrar(el)); }
       } catch (e) { st.className = 'st err'; st.textContent = e.message; }
