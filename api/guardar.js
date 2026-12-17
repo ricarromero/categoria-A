@@ -2,6 +2,7 @@
 // Guarda cada resultado en js/parciales.js (en el mismo repositorio de GitHub) y Vercel vuelve a publicar la página.
 // Variables de entorno necesarias en Vercel: CARGA_PIN (solo números) y GITHUB_TOKEN (token con permiso de escritura en el repo).
 const crypto = require('crypto');
+const AVISOS = require('./_push'); // avisos push a quienes siguen a esos equipos
 
 const REPO = 'ricarromero/categoria-A';
 const RUTA = 'js/parciales.js';
@@ -119,7 +120,14 @@ module.exports = async (req, res) => {
       method: 'PUT',
       body: JSON.stringify({ message: msg, content: Buffer.from(js, 'utf8').toString('base64'), sha, branch: rama }),
     });
-    if (p.status === 200 || p.status === 201) return res.json({ ok: true, clave, item });
+    if (p.status === 200 || p.status === 201) {
+      let avisos = null;
+      if (!borrar) {
+        try { avisos = await Promise.race([AVISOS.avisarResultado({ cat, torneo, clave, local, visitante, item }), esperar(6000).then(() => 'tarde')]); }
+        catch (e) { avisos = null; } // si fallan los avisos, el resultado igual queda guardado
+      }
+      return res.json({ ok: true, clave, item, avisos });
+    }
     if (p.status === 409 || p.status === 422) { await esperar(400 + 400 * intento); continue; }
     return res.status(502).json({ ok: false, error: 'No se pudo guardar en GitHub (' + p.status + ')' });
   }
