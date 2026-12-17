@@ -54,5 +54,17 @@ window.LIGA_HISTORIAS = {
       { anio: 2026, titulo: '3° puesto del Apertura', detalle: 'Categoría B', tipo: 'bronce' },
       { anio: 2026, titulo: 'Ascenso a la Categoría A', detalle: 'Juega en la A desde 2027', tipo: 'asc' }
     ]
+  },
+  nottingham: {
+    fundado: 2024,
+    desde: 2024,
+    categoriaInicial: 'B',
+    hitos: [
+      { anio: 2024, titulo: 'Debut en la liga', detalle: 'Categoría B · Único invicto de la primera fase', tipo: 'inicio' },
+      { anio: 2024, titulo: 'Se mantiene en la B', detalle: 'Primer año en la liga', tipo: 'perm' },
+      { anio: 2025, titulo: 'Ascenso a la Categoría A', detalle: 'Finalista de la Copa de Oro de la B', tipo: 'asc' },
+      { anio: 2026, titulo: 'Subcampeón Copa de Plata', detalle: 'Apertura · Final contra Minaster City', tipo: '' },
+      { anio: 2026, titulo: 'Campeón Copa de Plata', detalle: 'Clausura · Categoría A', tipo: 'plata' }
+    ]
   }
 };
