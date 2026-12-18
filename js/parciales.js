@@ -315,7 +315,13 @@ window.LIGA_PARCIALES = {
    "golesV": 0,
    "por": "",
    "at": "2026-12-14T23:58:48.720Z"
+  },
+  "F|playoffs|12|Constructoras|Deportes": {
+   "golesL": 1,
+   "golesV": 3,
+   "por": "",
+   "at": "2026-12-18T03:20:27.980Z"
   }
  },
- "actualizado": "2026-12-14T23:58:48.888Z"
+ "actualizado": "2026-12-18T03:20:28.227Z"
 };
