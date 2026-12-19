@@ -333,7 +333,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-19T21:17:44.000Z"
+  },
+  "F|playoffs|3|Tercer Tiempo|Galana": {
+   "golesL": 2,
+   "golesV": 6,
+   "por": "",
+   "at": "2026-12-19T22:52:58.859Z"
   }
  },
- "actualizado": "2026-12-18T03:20:28.227Z"
+ "actualizado": "2026-12-19T22:52:59.035Z"
 };
