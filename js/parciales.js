@@ -323,10 +323,10 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-18T03:20:27.980Z"
   },
   "C|playoffs|71|Vial|Imputables FC": {
-   "golesL": 1,
-   "golesV": 2,
+   "golesL": 0,
+   "golesV": 1,
    "por": "",
-   "at": "2026-12-19T21:17:44.000Z"
+   "at": "2026-12-19T23:37:09.006Z"
   },
   "B|playoffs|71|Necaxa|Central": {
    "golesL": 3,
@@ -353,5 +353,5 @@ window.LIGA_PARCIALES = {
    "at": "2026-12-19T23:36:56.020Z"
   }
  },
- "actualizado": "2026-12-19T23:36:56.276Z"
+ "actualizado": "2026-12-19T23:37:09.167Z"
 };
