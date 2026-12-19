@@ -345,7 +345,13 @@ window.LIGA_PARCIALES = {
    "golesV": 0,
    "por": "",
    "at": "2026-12-19T22:56:16.929Z"
+  },
+  "F|playoffs|4|Deportivo VAR|Inter": {
+   "golesL": 0,
+   "golesV": 1,
+   "por": "",
+   "at": "2026-12-19T23:36:56.020Z"
   }
  },
- "actualizado": "2026-12-19T22:56:17.111Z"
+ "actualizado": "2026-12-19T23:36:56.276Z"
 };
