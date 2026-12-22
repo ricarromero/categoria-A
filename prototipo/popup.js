@@ -18,7 +18,7 @@
     return `${DIAS[dt.getDay()]} ${pad(d)}/${pad(m)}`;
   };
   const minutos = h => { const m = /(\d+):(\d+)/.exec(h || ''); return m ? (+m[1]) * 60 + (+m[2]) : 9999; };
-  const CAT = { A: ['Categoría A', '#2F6CA8'], B: ['Categoría B', '#22814D'], C: ['Categoría C', '#D9770B'], F: ['Femenina', '#B0237F'], P: ['Promoción', '#4B4F9E'] };
+  const CAT = { A: ['Categoría A', '#1A8FE3'], B: ['Categoría B', '#17A84F'], C: ['Categoría C', '#F27A00'], F: ['Femenina', '#B0237F'], P: ['Promoción', '#4B4F9E'] };
 
   // ---------- 1) Esta semana ----------
   function partidos() {

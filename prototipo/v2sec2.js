@@ -6,7 +6,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => V2.ctx.escapeHtml(s);
   const st = V2.st = V2.st || {};
-  const COL = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: '#B0237F' };
+  const COL = { A: '#1A8FE3', B: '#17A84F', C: '#F27A00', F: '#B0237F' };
   const CATD = () => V2.ctx.CAT_DATOS;
   function escudoEn(n, cat) {
     const ds = cat ? [CATD()[cat]] : Object.values(CATD());
@@ -91,7 +91,7 @@
       const camino = M.all.filter(m => m.ganador === M.final.ganador || (m.a && m.a.slot === M.final.ganador) || (m.b && m.b.slot === M.final.ganador)).filter(m => m.res && m.res.a != null).sort((a, b) => a.r - b.r || (a.date || '').localeCompare(b.date || ''));
       const fotoCC = { constructores: 'img/challenger_campeon.jpg' }[String(w).toLowerCase()];
       hero = `<div class="v2-cch ${fotoCC ? 'con-foto' : ''}">${fotoCC ? `<img class="v2-cch-ph" src="${fotoCC}" alt="${esc(w)} levanta la Copa Challenger">` : '<img class="v2-cch-tr" src="../public/copa_challenger_blanco.png?v=2" alt="">'}
-        <div class="v2-cch-l"><span class="v2-tag" style="color:#7A1424">Campeón Copa Challenger 2026</span>
+        <div class="v2-cch-l"><span class="v2-tag" style="color:#D3162B">Campeón Copa Challenger 2026</span>
           <h2 class="v2-cch-n"><button type="button" data-team="${esc(w)}">${esc(w)}</button></h2>
           <p>Categoría ${esc(wCat || '')} · Ganó la final ${gs[0]}-${gs[1]} a ${esc(riv && riv.nombre || '')}${r.pa != null ? ` (${Math.max(r.pa, r.pb)}-${Math.min(r.pa, r.pb)} por penales)` : ''}</p></div>
         <aside class="v2-cch-r"><div class="v2-cam-top"><b>Camino al título</b><span>${camino.length} partidos</span></div>

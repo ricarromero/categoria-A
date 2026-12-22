@@ -8,7 +8,7 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* sin storage */ } }
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const CATS = [['A', 'Categoría A', '#2F6CA8'], ['B', 'Categoría B', '#22814D'], ['C', 'Categoría C', '#D9770B'], ['F', 'Femenina', '#B0237F']];
+  const CATS = [['A', 'Categoría A', '#1A8FE3'], ['B', 'Categoría B', '#17A84F'], ['C', 'Categoría C', '#F27A00'], ['F', 'Femenina', '#B0237F']];
   const DATOS = { A: () => window.LIGA_DATA, B: () => window.LIGA_DATA_B, C: () => window.LIGA_DATA_C, F: () => window.LIGA_DATA_F };
 
   const ua = navigator.userAgent || '';

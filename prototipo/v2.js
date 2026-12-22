@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const COLORS = { A: '#2F6CA8', B: '#22814D', C: '#D9770B', F: '#B0237F' };
+  const COLORS = { A: '#1A8FE3', B: '#17A84F', C: '#F27A00', F: '#B0237F' };
   const TITLES = { portada: '', posiciones: 'Posiciones', fixture: 'Fixture', goleadores: 'Goleadores', estadisticas: 'Estadísticas', equipos: 'Equipos', fotos: 'Fotos', challenger: 'Copa Challenger', sanciones: 'Sanciones', reglamento: 'Reglamento' };
   const FOTO_CAMPEON = { Necaxa: 'img/necaxa.jpg', Constructores: 'img/constructores_portada.jpg' };
   const V2 = { ctx: null };

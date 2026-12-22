@@ -126,7 +126,7 @@
   }
 
   // Escudo genérico (para equipos sin escudo cargado): escudo liso con iniciales
-  const GENERIC_CREST_COLORS = ['#24496B', '#397653', '#7C3AED', '#B45309', '#0E7490', '#9F1239', '#4D7C0F', '#475569'];
+  const GENERIC_CREST_COLORS = ['#0F5FA6', '#397653', '#7C3AED', '#B45309', '#0E7490', '#9F1239', '#4D7C0F', '#475569'];
   const genericCrestCache = {};
   function genericCrestUri(name) {
     const n = String(name || 'Equipo').trim();
@@ -2145,7 +2145,7 @@
   function ftAvatar(id, f) {
     const ini = String(f.nombre || id).split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || id;
     if (f.logo) return `<span class="ft-av ft-av-img"><img src="${escapeHtml(f.logo)}" alt="${escapeHtml(f.nombre || '')}" loading="lazy"></span>`;
-    return `<span class="ft-av" style="background:${f.color || '#2F6CA8'}">${escapeHtml(ini)}</span>`;
+    return `<span class="ft-av" style="background:${f.color || '#1A8FE3'}">${escapeHtml(ini)}</span>`;
   }
   function ftRedes(f) {
     const a = (href, ic, t) => href ? `<a class="ft-red" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${t}" aria-label="${t}">${FT_ICON[ic]}</a>` : '';
