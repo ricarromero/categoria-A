@@ -74,7 +74,7 @@
     else como = `Tocá el menú <b>⋮</b> de Chrome y después <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.`;
     return {
       id: k, onClose: () => LS.set(k, String(Date.now())),
-      html: `<div class="lp-app"><img src="img/icon-192.png?v=2" alt=""><div><b>Tené la Liga en tu celu</b><span>Entrá directo desde la pantalla de inicio, como una app. Sin descargar nada.</span></div></div>
+      html: `<div class="lp-app"><img src="img/icon-192.png?v=3" alt=""><div><b>Tené la Liga en tu celu</b><span>Entrá directo desde la pantalla de inicio, como una app. Sin descargar nada.</span></div></div>
         <button class="lp-instalar" ${promptEv ? '' : 'hidden'}>Instalar</button>
         <div class="lp-como" ${promptEv ? 'hidden' : ''}>${como}</div>`
     };

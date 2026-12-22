@@ -1110,7 +1110,7 @@ html.v2-cc .v2-pl.on{background:#D3162B}
 
 /* ---------- Avisos flotantes (popup.js) ---------- */
 .lp-card{position:fixed;z-index:9999;right:20px;bottom:20px;width:380px;max-width:calc(100vw - 24px);background:#0E1626;color:#fff;border-radius:18px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-family:'Inter Tight',system-ui,sans-serif;transform:translateY(24px);opacity:0;transition:.3s ease;overflow:hidden}
-.lp-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1A8FE3 0 25%,#17A84F 25% 50%,#F27A00 50% 75%,#B0237F 75%)}
+.lp-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#3CB4FF 0 33.34%,#3BE07A 33.34% 66.67%,#FF8A1C 66.67%)}
 .lp-card.on{transform:none;opacity:1}
 .lp-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .lp-k{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.5px;margin:0 36px 8px 0}
@@ -1160,7 +1160,7 @@ html.av-abierto{overflow:hidden}
 .av-fondo.on{opacity:1}
 .av-panel{position:relative;width:520px;max-width:calc(100vw - 24px);max-height:min(86vh,760px);display:flex;flex-direction:column;background:#0E1626;color:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5);font-family:'Inter Tight',system-ui,sans-serif;overflow:hidden;transform:translateY(20px);transition:transform .25s}
 .av-fondo.on .av-panel{transform:none}
-.av-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1A8FE3 0 25%,#17A84F 25% 50%,#F27A00 50% 75%,#B0237F 75%)}
+.av-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#3CB4FF 0 33.34%,#3BE07A 33.34% 66.67%,#FF8A1C 66.67%)}
 .av-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
 .av-cont{padding:22px 22px 0;overflow:auto;display:flex;flex-direction:column;min-height:0}
 .av-k{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:28px;text-transform:uppercase;line-height:1;margin-right:40px}

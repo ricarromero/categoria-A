@@ -8,7 +8,7 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { t: 'La Liga Universitaria', b: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.t || 'La Liga Universitaria', {
     body: d.b || '',
-    icon: 'img/icon-192.png?v=2',
+    icon: 'img/icon-192.png?v=3',
     badge: 'img/badge-96.png',
     tag: d.tag || undefined,
     renotify: !!d.tag,
