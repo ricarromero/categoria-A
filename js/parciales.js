@@ -363,7 +363,13 @@ window.LIGA_PARCIALES = {
    "golesV": 2,
    "por": "",
    "at": "2026-12-23T02:07:51.000Z"
+  },
+  "P|promocion|3|Al Costado|Celtic": {
+   "golesL": 2,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-23T03:28:10.000Z"
   }
  },
- "actualizado": "2026-12-23T02:07:51.000Z"
+ "actualizado": "2026-12-23T03:28:10.000Z"
 };
