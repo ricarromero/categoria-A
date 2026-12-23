@@ -351,7 +351,13 @@ window.LIGA_PARCIALES = {
    "golesV": 1,
    "por": "",
    "at": "2026-12-19T23:36:56.020Z"
+  },
+  "P|promocion|1|Cátedra FC|Inter": {
+   "golesL": 2,
+   "golesV": 0,
+   "por": "",
+   "at": "2026-12-23T00:49:36.000Z"
   }
  },
- "actualizado": "2026-12-19T23:37:09.167Z"
+ "actualizado": "2026-12-23T00:49:36.000Z"
 };
