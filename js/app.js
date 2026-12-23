@@ -3440,7 +3440,17 @@
     const tag = c => `<span class="promo-cat promo-cat-${c}">${c}</span>`;
     const filas = ps.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || minutos(a.hora) - minutos(b.hora)).map(x => {
       const g = promoGanador(x);
-      const det = g ? `${g === 'L' ? x.local : x.visitante} juega en la ${g === 'L' ? x.catL : x.catV} 2027${x.golesL === x.golesV ? ' (empate: ventaja de categoría)' : ''}` : '';
+      const det = (() => { // el ganador juega en 2027 en la categoría más alta de las dos
+        if (!g) return '';
+        const ORD = { A: 0, B: 1, C: 2 };
+        const alta = ORD[x.catL] < ORD[x.catV] ? x.catL : x.catV;
+        const gan = g === 'L' ? x.local : x.visitante, catG = g === 'L' ? x.catL : x.catV;
+        const per = g === 'L' ? x.visitante : x.local, catP = g === 'L' ? x.catV : x.catL;
+        const baja = ORD[x.catL] < ORD[x.catV] ? x.catV : x.catL;
+        return catG === alta
+          ? `${gan} se queda en la ${alta} 2027${x.golesL === x.golesV ? ' (empate: ventaja de categoría)' : ''}`
+          : `${gan} sube a la ${alta} y ${per} baja a la ${baja} en 2027`;
+      })();
       return `<a class="ini-match ${jug(x) ? 'jugado' : ''}" href="${urlCat(linkCat || x.catV, 'posiciones')}" title="${escapeHtml(det)}">
           <span class="ini-time">${x.hora || '<small>A conf.</small>'}</span>
           <span class="ini-team">${tag(x.catL)} ${escapeHtml(x.local)}${crest(x.local)}</span>
