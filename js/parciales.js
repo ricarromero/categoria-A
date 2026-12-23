@@ -357,7 +357,13 @@ window.LIGA_PARCIALES = {
    "golesV": 0,
    "por": "",
    "at": "2026-12-23T00:49:36.000Z"
+  },
+  "P|promocion|2|Newcauce|Geología": {
+   "golesL": 4,
+   "golesV": 2,
+   "por": "",
+   "at": "2026-12-23T02:07:51.000Z"
   }
  },
- "actualizado": "2026-12-23T00:49:36.000Z"
+ "actualizado": "2026-12-23T02:07:51.000Z"
 };
