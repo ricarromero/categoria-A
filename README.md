@@ -1,75 +1,44 @@
-# Liga Universitaria Sanjuanina de Fútbol — Categoría A 2026
+# Liga Universitaria Sanjuanina de Fútbol 2026
 
-Sitio web oficial, completo, responsive y de alto impacto visual para la **Liga Universitaria Sanjuanina de Fútbol**, Categoría A, temporada 2026.
+Sitio web con resultados, posiciones, fixture y estadísticas de las categorías A, B, C y Femenina.
 
-Desarrollado bajo una arquitectura modular y libre de dependencias pesadas, garantizando una carga instantánea, total compatibilidad en dispositivos móviles y de escritorio, e inmunidad absoluta contra errores de inicialización o datos corruptos en el navegador.
+> Proyecto independiente, no oficial.
 
----
+**[Ver el sitio](https://ligauniversitaria.vercel.app/)**
 
-## 🌟 Características Principales
+## Qué se puede consultar
 
-1. **Identidad Oficial y Estética Deportiva Premium**:
-   - Cabecera deportiva con franjas de césped cortado y líneas de cal vectoriales animadas.
-   - Marcador interactivo del estadio (**Hero Board**) con accesos directos al líder de la Zona A del Clausura (*Constructores*), líder de la Zona B (*Red Bull*), Campeón del Apertura (*Jägermeister*) y Goleador del torneo (*Augusto Beja*).
-   - Inicia siempre en **Categoría A** con los 15 clubes oficiales y logotipo de la Liga Universitaria.
+- Tablas de posiciones de los torneos Apertura y Clausura, y tabla anual
+- Fixture, resultados y cruces de playoffs
+- Fichas de equipos, con sus últimos partidos
+- Goleadores y estadísticas de la competencia
+- Sanciones y reglamento, con buscador
+- Copa Challenger y promoción entre categorías
 
-2. **Sección Posiciones (Tablas Oficiales)**:
-   - **Torneo Clausura**: Tablas de Zona A (8 equipos) y Zona B (7 equipos) oficiales con indicadores de clasificación a Cuartos de Final (Fase Campeonato) y Copa de Plata.
-   - **Torneo Apertura**: Tablas históricas de la fase regular (Zona A y B) con los 18 equipos participantes originales.
-   - **Tabla Anual 2026**: Suma de puntos obtenidos en fase regular (Apertura + Clausura) más los **puntos bonus oficiales** (*Jägermeister +3*, *Maverick +2*, *Aston +1*, *Minaster City +1*), deducciones por sanciones disciplinarias e indicador de rendimiento (Pts/PJ).
+## Cómo funciona
 
-3. **Sección Fixture Interactivo**:
-   - Selector entre **Clausura** y **Apertura**.
-   - Selector de fechas con píldoras de navegación.
-   - Partidos disputados con resultados reales y escudos oficiales de ambos equipos.
-   - Fechas futuras claramente identificadas como *"A Disputar"* sin inventar marcadores ni fechas no confirmadas.
-   - Apertura histórico con Fechas 1 a 9 y el cuadro completo de **Playoffs** (Fase Campeonato y Copa de Plata).
+Es un sitio en HTML, CSS y JavaScript, sin framework ni base de datos. Los resultados provisorios se cargan desde una página privada. Una función en Node.js los valida y los guarda en este repositorio, y Vercel vuelve a publicar el sitio.
 
-4. **Sección Equipos y Fichas Individuales**:
-   - Los **15 clubes oficiales** de la Categoría A con sus escudos en alta fidelidad y badges de racha en los últimos 5 partidos.
-   - Buscador de equipos en tiempo real.
-   - **Ficha Modal Completa**: Escudo grande, ubicación en tablas, estadísticas generales acumuladas, **últimos 5 partidos reales y cronológicos** (incluyendo cruces de Fase Campeonato/Oro y Copa de Plata), próximos partidos y goleadores del club.
+## Seguridad
 
-5. **Sección Estadísticas de la Competición**:
-   - Tarjetas KPI dinámicas, vallas menos vencidas, equipos más goleadores, promedio de gol por partido y panel de distribución de resultados.
+- **PIN y token fuera del código:** se guardan como variables de entorno en Vercel.
+- **Límite de intentos:** cinco fallos por IP cada 15 minutos. El conteo vive en la memoria de la función, así que no es un bloqueo global.
+- **Comparación del PIN en tiempo constante.**
+- **Validación en el servidor** de categorías, torneos, goles y textos.
+- **Cabeceras HTTP:** CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options` y `Permissions-Policy`.
 
-6. **Sección Goleadores**:
-   - Podio visual (Top 3) con escalones de estadio y tabla completa con escudo del club, jugador, equipo y goles acumulados (selector Clausura / Apertura).
-
-7. **Sección Sanciones Disciplinarias**:
-   - Boletín oficial del Tribunal de Penas con buscador y filtros por estado (*Todas, Vigentes, Cumplidas, Inhabilitación Definitiva*).
-
-8. **Sección Reglamento Oficial Integral**:
-   - 57 normativas completas de la UNSJ y DGDR divididas en: Categoría A (16 Artículos), Forma de Disputa Clausura (6 Secciones), Reglamento General (27 Artículos), Tribunal de Penas (4 Capítulos) y Novedades FIFA/IFAB 2026 (4 Reglas), con buscador predictivo y acordeón colapsable.
-
-9. **Escudos y Assets 100% Optimizados**:
-   - Escudos procesados en formato liviano PNG transparente en `public/escudos/` y logotipo oficial en `public/logo_liga.png`.
-
----
-
-## 📁 Estructura del Proyecto
+## Estructura del proyecto
 
 ```text
-CATEGORIA A/
-│
-├── index.html                   # Página principal semántica y responsive
-├── .gitignore                   # Exclusión de archivos crudos, pesados o temporales
-├── README.md                    # Manual de operaciones y actualización
-│
-├── css/
-│   └── styles.css               # Sistema de diseño, tokens, componentes y responsive
-│
-├── js/
-│   ├── data.js                  # Base de datos oficial accesible en window.LIGA_DATA
-│   └── app.js                   # Lógica reactiva de la aplicación, vistas y modales
-│
-├── public/
-│   ├── logo_liga.png            # Logotipo oficial de la Liga Universitaria
-│   └── escudos/                 # 15 escudos oficiales optimizados (PNG livianos)
-│
-├── liga_data_consolidated.json  # Fuente consolidada en formato JSON estándar
-│
-└── tools/                       # Scripts de utilidad, validación y testing
+├── index.html                   # Página principal
+├── css/                         # Estilos
+├── js/                          # Datos y lógica del sitio
+├── api/guardar.js               # Función que valida y guarda resultados
+├── cargar/                      # Página de carga de resultados
+├── public/                      # Escudos e imágenes
+├── tools/                       # Scripts de datos y validación
+├── liga_data_consolidated.json  # Datos consolidados
+└── vercel.json                  # Publicación y cabeceras de seguridad
 ```
 
 ---
@@ -145,7 +114,7 @@ git push origin main
 
 ## ☁️ Conexión con GitHub y Vercel
 
-- **Repositorio Oficial**: [https://github.com/ricarromero/categoria-A](https://github.com/ricarromero/categoria-A)
+- **Repositorio**: [https://github.com/ricarromero/categoria-A](https://github.com/ricarromero/categoria-A)
 - **Rama Principal**: `main`
 - **Configuración de Vercel**:
   - **Framework Preset**: `Other` (HTML/CSS/JS estático puro).
